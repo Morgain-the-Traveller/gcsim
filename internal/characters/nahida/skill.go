@@ -217,7 +217,7 @@ func (c *char) triggerTriKarmaDamageIfAvail(t *enemy.Enemy) {
 		}
 		snap := c.Snapshot(&ai)
 		em := snap.Stats[attributes.EM]
-		ai.FlatDmg = em * triKarmaEM[c.TalentLvlSkill()]
+		ai.FlatDmg = c.FlatDmgPart(&ai, "nahida-tri-karma", em*triKarmaEM[c.TalentLvlSkill()], "em", em, "em_mult", triKarmaEM[c.TalentLvlSkill()])
 
 		c.Core.QueueAttackWithSnap(
 			ai,

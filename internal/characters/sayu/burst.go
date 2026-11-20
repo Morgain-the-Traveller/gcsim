@@ -64,7 +64,8 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 
 	if c.Base.Cons >= 6 {
 		// TODO: is it snapshots?
-		d.Info.FlatDmg += atk * min(d.Snapshot.Stats[attributes.EM]*0.002, 4.0)
+		em := d.Snapshot.Stats[attributes.EM]
+		d.Info.FlatDmg += c.FlatDmgPart(&d.Info, "sayu-c6", atk*min(em*0.002, 4.0), "atk", atk, "em", em, "atk_mult_per_em", 0.002, "atk_mult_cap", 4.0)
 		heal += min(d.Snapshot.Stats[attributes.EM]*3, 6000)
 	}
 

@@ -58,7 +58,8 @@ func (c *char) c1Init() {
 		consume *= c.c4c1ConsumeMult()
 		char.Tags[c1Key] -= consume
 
-		amt := mult * c.TotalAtk()
+		durinAtk := c.TotalAtk()
+		amt := mult * durinAtk
 
 		if c.Core.Flags.LogDebug {
 			c.Core.Log.NewEvent("Durin C1 proc dmg add", glog.LogPreDamageMod, atk.Info.ActorIndex).
@@ -68,7 +69,7 @@ func (c *char) c1Init() {
 				Write("stacks_left", char.Tags[c1Key])
 		}
 
-		atk.Info.FlatDmg += amt
+		atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "durin-c1", amt, "durin_atk", durinAtk, "atk_mult", mult)
 	}, "durin-c1-white-hook")
 
 	c.Core.Events.Subscribe(event.OnEnemyHit, func(args ...any) {
@@ -96,7 +97,8 @@ func (c *char) c1Init() {
 		consume *= c.c4c1ConsumeMult()
 		c.Tags[c1Key] -= consume
 
-		amt := mult * c.TotalAtk()
+		durinAtk := c.TotalAtk()
+		amt := mult * durinAtk
 
 		if c.Core.Flags.LogDebug {
 			c.Core.Log.NewEvent("Durin C1 proc dmg add", glog.LogPreDamageMod, atk.Info.ActorIndex).
@@ -106,7 +108,7 @@ func (c *char) c1Init() {
 				Write("stacks_left", c.Tags[c1Key])
 		}
 
-		atk.Info.FlatDmg += amt
+		atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "durin-c1", amt, "durin_atk", durinAtk, "atk_mult", mult)
 	}, "durin-c1-black-hook")
 }
 

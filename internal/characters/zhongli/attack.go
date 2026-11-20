@@ -63,11 +63,11 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 			Element:            attributes.Physical,
 			Durability:         25,
 			Mult:               attack[c.NormalCounter][c.TalentLvlAttack()],
-			FlatDmg:            c.a4Attacks(),
 			HitlagFactor:       0.01,
 			HitlagHaltFrames:   attackHitlagHaltFrame[c.NormalCounter][i] * 60,
 			CanBeDefenseHalted: attackDefHalt[c.NormalCounter][i],
 		}
+		ai.FlatDmg = c.a4Attacks(&ai)
 		if c.NormalCounter == 1 || c.NormalCounter == 4 {
 			ai.StrikeType = attacks.StrikeTypeSlash
 		}

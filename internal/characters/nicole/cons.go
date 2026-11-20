@@ -167,7 +167,8 @@ func (c *char) c4Init() {
 			return
 		}
 
-		amt := 0.7 * c.TotalAtk()
+		nicoleAtk := c.TotalAtk()
+		amt := 0.7 * nicoleAtk
 		char.Tags[c4Key]--
 
 		if c.Core.Flags.LogDebug {
@@ -178,7 +179,7 @@ func (c *char) c4Init() {
 				Write("stacks_left", char.Tags[c4Key])
 		}
 
-		atk.Info.FlatDmg += amt
+		atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "nicole-c4", amt, "nicole_atk", nicoleAtk, "atk_mult", 0.7)
 	}, "nicole-c4-hook")
 }
 

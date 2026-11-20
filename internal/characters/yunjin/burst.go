@@ -86,9 +86,11 @@ func (c *char) burstProc() {
 			return
 		}
 
-		finalBurstBuff := burstBuff[c.TalentLvlBurst()] + c.a4()
-		dmgAdded := c.TotalDef(false) * finalBurstBuff
-		ae.Info.FlatDmg += dmgAdded
+		a4 := c.a4()
+		finalBurstBuff := burstBuff[c.TalentLvlBurst()] + a4
+		def := c.TotalDef(false)
+		dmgAdded := def * finalBurstBuff
+		ae.Info.FlatDmg += c.FlatDmgPart(&ae.Info, "yunjin-burst", dmgAdded, "yunjin_def", def, "def_mult", burstBuff[c.TalentLvlBurst()], "a4_def_mult", a4)
 
 		char.Tags[burstBuffKey] -= 1
 

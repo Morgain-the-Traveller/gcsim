@@ -165,7 +165,8 @@ func (c *char) makeC6CB() info.AttackCBFunc {
 			Mult:       2,
 		}
 		snap := c.Snapshot(&ai)
-		ai.FlatDmg = snap.Stats[attributes.EM] * 4
+		em := snap.Stats[attributes.EM]
+		ai.FlatDmg = c.FlatDmgPart(&ai, "nahida-c6", em*4, "em", em, "em_mult", 4)
 		for _, v := range c.Core.Combat.Enemies() {
 			e, ok := v.(*enemy.Enemy)
 			if !ok {

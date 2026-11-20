@@ -102,8 +102,9 @@ func (s *Set) OnEnemyHit() func(args ...any) {
 		}
 		if s.core.Flags.Custom[wavesOfDaysPastKey] > 0 {
 			s.core.Flags.Custom[wavesOfDaysPastKey]--
-			amt := s.core.Flags.Custom[healSnapKey] * 0.08
-			atk.Info.FlatDmg += amt
+			heal := s.core.Flags.Custom[healSnapKey]
+			amt := heal * 0.08
+			atk.Info.FlatDmg += s.core.FlatDmgPart(&atk.Info, "songofdayspast-4pc", amt, "healing", heal, "healing_mult", 0.08)
 			s.core.Log.NewEvent("sodp 4pc adding dmg", glog.LogArtifactEvent, atk.Info.ActorIndex).
 				Write("dmg_added", amt)
 		}

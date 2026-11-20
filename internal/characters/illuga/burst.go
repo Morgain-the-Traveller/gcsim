@@ -44,8 +44,9 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 
 	c.Core.Tasks.Add(func() {
 		snap := c.Snapshot(&ai)
-		ai.FlatDmg += burstEM[c.TalentLvlBurst()] * snap.Stats[attributes.EM]
-		ai.FlatDmg += burstDef[c.TalentLvlBurst()] * snap.Stats.TotalDEF()
+		em, def := snap.Stats[attributes.EM], snap.Stats.TotalDEF()
+		ai.FlatDmg += c.FlatDmgPart(&ai, "illuga-burst-em", burstEM[c.TalentLvlBurst()]*em, "em_mult", burstEM[c.TalentLvlBurst()], "em", em)
+		ai.FlatDmg += c.FlatDmgPart(&ai, "illuga-burst-def", burstDef[c.TalentLvlBurst()]*def, "def_mult", burstDef[c.TalentLvlBurst()], "def", def)
 
 		c.AddStatus(burstKey, 20*60, true)
 
@@ -117,7 +118,7 @@ func (c *char) burstBuffInit() {
 			return
 		}
 
-		var amt float64
+		var amt, mult, a4, em float64
 
 		switch atk.Info.AttackTag {
 		case attacks.AttackTagElementalBurst,
@@ -126,16 +127,20 @@ func (c *char) burstBuffInit() {
 			attacks.AttackTagNormal,
 			attacks.AttackTagExtra,
 			attacks.AttackTagPlunge:
-			amt = (burstBuffGeo[c.TalentLvlBurst()] + c.a4GeoBonus()) * c.Stat(attributes.EM)
+			mult, a4 = burstBuffGeo[c.TalentLvlBurst()], c.a4GeoBonus()
+			em = c.Stat(attributes.EM)
+			amt = (mult + a4) * em
 		case attacks.AttackTagDirectLunarCrystallize:
-			amt = (burstBuffLcr[c.TalentLvlBurst()] + c.a4LcrBonus()) * c.Stat(attributes.EM)
+			mult, a4 = burstBuffLcr[c.TalentLvlBurst()], c.a4LcrBonus()
+			em = c.Stat(attributes.EM)
+			amt = (mult + a4) * em
 		default:
 			return
 		}
 
 		c.nightingalesSong--
 
-		atk.Info.FlatDmg += amt
+		atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "illuga-nightingales-song", amt, "em_mult", mult, "a4_em_mult", a4, "illuga_em", em)
 
 		c.c2Increment()
 

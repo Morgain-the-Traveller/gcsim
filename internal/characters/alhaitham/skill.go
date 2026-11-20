@@ -66,6 +66,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 
 	c.Core.Tasks.Add(c.skillMirrorGain, 15)
 
+	em := c.Stat(attributes.EM)
 	ai := info.AttackInfo{
 		Abil:               "Universality: An Elaboration on Form",
 		ActorIndex:         c.Index(),
@@ -76,11 +77,12 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		Element:            attributes.Dendro,
 		Durability:         25,
 		Mult:               rushAtk[c.TalentLvlSkill()],
-		FlatDmg:            rushEm[c.TalentLvlSkill()] * c.Stat(attributes.EM),
+		FlatDmg:            rushEm[c.TalentLvlSkill()] * em,
 		HitlagHaltFrames:   0.04 * 60,
 		HitlagFactor:       0.01,
 		CanBeDefenseHalted: true,
 	}
+	c.FlatDmgPart(&ai, "alhaitham-rush-em", ai.FlatDmg, "em_mult", rushEm[c.TalentLvlSkill()], "em", em)
 	c.Core.QueueAttack(ai, combat.NewCircleHit(c.Core.Combat.Player(), c.Core.Combat.PrimaryTarget(), info.Point{Y: 1}, 2.25), skillTapHitmark, skillTapHitmark)
 
 	c.SetCDWithDelay(action.ActionSkill, 18*60, 15)
@@ -96,6 +98,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 func (c *char) SkillHold() (action.Info, error) {
 	c.Core.Tasks.Add(c.skillMirrorGain, 23)
 
+	em := c.Stat(attributes.EM)
 	ai := info.AttackInfo{
 		Abil:               "Universality: An Elaboration on Form (Hold)",
 		ActorIndex:         c.Index(),
@@ -106,11 +109,12 @@ func (c *char) SkillHold() (action.Info, error) {
 		Element:            attributes.Dendro,
 		Durability:         25,
 		Mult:               rushAtk[c.TalentLvlSkill()],
-		FlatDmg:            rushEm[c.TalentLvlSkill()] * c.Stat(attributes.EM),
+		FlatDmg:            rushEm[c.TalentLvlSkill()] * em,
 		HitlagHaltFrames:   0.04 * 60,
 		HitlagFactor:       0.01,
 		CanBeDefenseHalted: true,
 	}
+	c.FlatDmgPart(&ai, "alhaitham-rush-em", ai.FlatDmg, "em_mult", rushEm[c.TalentLvlSkill()], "em", em)
 	c.Core.QueueAttack(ai, combat.NewCircleHit(c.Core.Combat.Player(), c.Core.Combat.PrimaryTarget(), info.Point{Y: 2}, 2.25), skillHoldHitmark, skillHoldHitmark)
 
 	c.SetCDWithDelay(action.ActionSkill, 18*60, 23)
@@ -241,6 +245,7 @@ func (c *char) projectionAttack(a info.AttackCB) {
 		strikeType = attacks.StrikeTypeSpear
 	}
 
+	em := c.Stat(attributes.EM)
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       fmt.Sprintf("Chisel-Light Mirror: Projection Attack %v", c.mirrorCount),
@@ -251,8 +256,9 @@ func (c *char) projectionAttack(a info.AttackCB) {
 		Element:    attributes.Dendro,
 		Durability: 25,
 		Mult:       mirrorAtk[c.TalentLvlSkill()],
-		FlatDmg:    mirrorEm[c.TalentLvlSkill()] * c.Stat(attributes.EM),
+		FlatDmg:    mirrorEm[c.TalentLvlSkill()] * em,
 	}
+	c.FlatDmgPart(&ai, "alhaitham-projection-em", ai.FlatDmg, "em_mult", mirrorEm[c.TalentLvlSkill()], "em", em)
 
 	player := c.Core.Combat.Player()
 	var ap info.AttackPattern

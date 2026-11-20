@@ -44,8 +44,9 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			return
 		}
 
-		flatdmg := char.MaxHP() * nabuff
-		atk.Info.FlatDmg += flatdmg
+		hp := char.MaxHP()
+		flatdmg := hp * nabuff
+		atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "moonglow", flatdmg, "hp", hp, "hp_mult", nabuff)
 
 		c.Log.NewEvent("moonglow add damage", glog.LogPreDamageMod, char.Index()).
 			Write("damage_added", flatdmg)

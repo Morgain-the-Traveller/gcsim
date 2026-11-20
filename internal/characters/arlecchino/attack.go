@@ -135,7 +135,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 				naIndex = 1
 				ai.Element = attributes.Pyro
 				ai.IgnoreInfusion = true
-				ai.FlatDmg += c.bondBonus()
+				ai.FlatDmg += c.bondBonus(&ai)
 			}
 
 			var ap info.AttackPattern
@@ -169,13 +169,17 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 	}, nil
 }
 
-func (c *char) bondBonus() float64 {
+func (c *char) bondBonus(ai *info.AttackInfo) float64 {
 	c1Bonus := 0.0
 	if c.Base.Cons >= 1 {
 		c1Bonus = 1.0
 	}
-	amt := (masque[c.TalentLvlAttack()] + c1Bonus) * c.CurrentHPDebt() / c.MaxHP() * c.TotalAtk()
-	return amt
+	debt := c.CurrentHPDebt()
+	hp := c.MaxHP()
+	atk := c.TotalAtk()
+	amt := (masque[c.TalentLvlAttack()] + c1Bonus) * debt / hp * atk
+	return c.FlatDmgPart(ai, "arlecchino-masque", amt, "atk_mult", masque[c.TalentLvlAttack()], "c1_atk_mult", c1Bonus,
+		"bond_of_life", debt, "max_hp", hp, "atk", atk)
 }
 
 func (c *char) bondConsumeCB(a info.AttackCB) {

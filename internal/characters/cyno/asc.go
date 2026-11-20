@@ -88,29 +88,32 @@ func (c *char) a1Extension() {
 // Cyno's DMG values will be increased based on his Elemental Mastery as follows:
 //
 // - Pactsworn Pathclearer's Normal Attack DMG is increased by 150% of his Elemental Mastery.
-func (c *char) a4NormalAttack() float64 {
+func (c *char) a4NormalAttack(ai *info.AttackInfo) float64 {
 	if c.Base.Ascension < 4 {
 		return 0
 	}
-	return c.Stat(attributes.EM) * 1.5
+	em := c.Stat(attributes.EM)
+	return c.FlatDmgPart(ai, "cyno-a4", em*1.5, "em", em, "em_mult", 1.5)
 }
 
 // Cyno's DMG values will be increased based on his Elemental Mastery as follows:
 //
 // - Duststalker Bolt DMG from his Passive Talent Featherfall Judgment is increased by 250% of his Elemental Mastery.
-func (c *char) a4Bolt() float64 {
+func (c *char) a4Bolt(ai *info.AttackInfo) float64 {
 	if c.Base.Ascension < 4 {
 		return 0
 	}
-	return c.Stat(attributes.EM) * 2.5
+	em := c.Stat(attributes.EM)
+	return c.FlatDmgPart(ai, "cyno-a4", em*2.5, "em", em, "em_mult", 2.5)
 }
 
 // Cyno's DMG values will be increased based on his Elemental Mastery as follows:
 //
 // - Duststalker Bolt DMG from his Passive Talent Featherfall Judgment is increased by 250% of his Elemental Mastery.
-func (c *char) a4BoltSSC() float64 {
+func (c *char) a4BoltSSC(ai *info.AttackInfo) float64 {
 	if c.Base.Ascension < 4 {
 		return 0
 	}
-	return c.Stat(attributes.EM) * 6
+	em := c.Stat(attributes.EM)
+	return c.FlatDmgPart(ai, "cyno-a4", em*6, "em", em, "em_mult", 6)
 }

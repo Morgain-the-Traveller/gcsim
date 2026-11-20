@@ -28,6 +28,7 @@ func init() {
 }
 
 func (c *char) Burst(p map[string]int) (action.Info, error) {
+	hp := c.MaxHP()
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       "Dance of Abzendegi: Distant Dreams, Listening Spring",
@@ -37,8 +38,9 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		StrikeType: attacks.StrikeTypeSlash,
 		Element:    attributes.Hydro,
 		Durability: 25,
-		FlatDmg:    c.MaxHP() * burst[c.TalentLvlBurst()],
+		FlatDmg:    hp * burst[c.TalentLvlBurst()],
 	}
+	c.FlatDmgPart(&ai, "nilou-burst", ai.FlatDmg, "hp", hp, "hp_mult", burst[c.TalentLvlBurst()])
 
 	c.Core.QueueAttack(
 		ai,
@@ -67,6 +69,7 @@ func (c *char) LingeringAeon(a info.AttackCB) {
 	t.AddStatus(lingeringAeonStatus, burstAeonHitmark, false)
 
 	t.QueueEnemyTask(func() {
+		hp := c.MaxHP()
 		ai := info.AttackInfo{
 			ActorIndex: c.Index(),
 			Abil:       "Lingering Aeon",
@@ -76,8 +79,9 @@ func (c *char) LingeringAeon(a info.AttackCB) {
 			StrikeType: attacks.StrikeTypeDefault,
 			Element:    attributes.Hydro,
 			Durability: 25,
-			FlatDmg:    c.MaxHP() * burstAeon[c.TalentLvlBurst()],
+			FlatDmg:    hp * burstAeon[c.TalentLvlBurst()],
 		}
+		c.FlatDmgPart(&ai, "nilou-lingering-aeon", ai.FlatDmg, "hp", hp, "hp_mult", burstAeon[c.TalentLvlBurst()])
 		c.Core.QueueAttack(
 			ai,
 			combat.NewSingleTargetHit(t.Key()),

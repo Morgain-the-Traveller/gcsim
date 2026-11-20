@@ -172,6 +172,9 @@ func (c *char) sharkBite(p map[string]int) action.Info {
 		)
 
 		ai.Abil = "Shark Missile"
+		if len(enemiesMissile) > 0 {
+			c.FlatDmgPart(&ai, "mualani-bite", ai.FlatDmg, "hp_mult", mult, "hp", hp)
+		}
 		for _, e := range enemiesMissile {
 			c.Core.QueueAttack(
 				ai,

@@ -174,7 +174,7 @@ func (c *char) c2OnGravityTick(reaction lunarReaction) {
 	}
 }
 
-func (c *char) c4OnGravityTickFlatDMG(reaction lunarReaction) float64 {
+func (c *char) c4OnGravityTickFlatDMG(ai *info.AttackInfo, reaction lunarReaction) float64 {
 	if c.Base.Cons < 4 {
 		return 0.0
 	}
@@ -186,9 +186,11 @@ func (c *char) c4OnGravityTickFlatDMG(reaction lunarReaction) float64 {
 	c.AddStatus(c4IcdKey, 15*60, true)
 	switch reaction {
 	case LunarCharge, LunarCrystallize:
-		return 0.125 * c.MaxHP()
+		hp := c.MaxHP()
+		return c.FlatDmgPart(ai, "columbina-c4", 0.125*hp, "hp_mult", 0.125, "hp", hp)
 	case LunarBloom:
-		return 0.025 * c.MaxHP()
+		hp := c.MaxHP()
+		return c.FlatDmgPart(ai, "columbina-c4", 0.025*hp, "hp_mult", 0.025, "hp", hp)
 	default:
 		panic("unreachable: columbina c4 called with unknown reaction")
 	}

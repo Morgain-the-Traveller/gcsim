@@ -107,8 +107,8 @@ func (c *char) volcanicKablam() action.Info {
 		Durability:     25,
 		Mult:           kablam[c.TalentLvlBurst()],
 		HitlagFactor:   0.1,
-		FlatDmg:        c.a1PlungeBonus(),
 	}
+	ai.FlatDmg = c.a1PlungeBonus(&ai)
 
 	c.Core.Tasks.Add(func() {
 		c.Core.QueueAttack(

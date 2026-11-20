@@ -87,8 +87,8 @@ func (c *char) summonFieryCollapse() {
 		Element:    attributes.Pyro,
 		Durability: 25,
 		Mult:       burstproc[c.TalentLvlBurst()],
-		FlatDmg:    c.a4(),
 	}
+	ai.FlatDmg = c.a4(&ai)
 	done := false
 	shieldCb := func(_ info.AttackCB) {
 		if done {

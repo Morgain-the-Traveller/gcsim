@@ -29,6 +29,7 @@ func init() {
 }
 
 func (c *char) Burst(p map[string]int) (action.Info, error) {
+	hp := c.MaxHP()
 	ai := info.AttackInfo{
 		ActorIndex:       c.Index(),
 		Abil:             "Depth-Clarion Dice",
@@ -39,11 +40,12 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		Element:          attributes.Hydro,
 		Durability:       50,
 		Mult:             0,
-		FlatDmg:          burst[c.TalentLvlBurst()] * c.MaxHP(),
+		FlatDmg:          burst[c.TalentLvlBurst()] * hp,
 		HitlagHaltFrames: 0.05 * 60,
 		HitlagFactor:     0.05,
 		IsDeployable:     true,
 	}
+	c.FlatDmgPart(&ai, "yelan-burst", ai.FlatDmg, "hp_mult", burst[c.TalentLvlBurst()], "hp", hp)
 
 	travel, ok := p["travel"]
 	if ok {
@@ -103,6 +105,7 @@ func (c *char) summonExquisiteThrow() {
 		Mult:       0,
 		FlatDmg:    burstDice[c.TalentLvlBurst()] * hp,
 	}
+	c.FlatDmgPart(&ai, "yelan-exquisite-throw", ai.FlatDmg, "hp_mult", burstDice[c.TalentLvlBurst()], "hp", hp)
 	snap := c.Snapshot(&ai)
 	for i := range 3 {
 		c.Core.QueueAttackWithSnap(
@@ -121,7 +124,7 @@ func (c *char) summonExquisiteThrow() {
 		ai.Abil = "Exquisite Throw (C2)"
 		ai.ICDTag = attacks.ICDTagNone
 		ai.ICDGroup = attacks.ICDGroupDefault
-		ai.FlatDmg = 14.0 / 100 * hp
+		ai.FlatDmg = c.FlatDmgPart(&ai, "yelan-c2", 14.0/100*hp, "hp_mult", 14.0/100, "hp", hp)
 		c.c2icd = c.Core.F + 1.8*60
 		// TODO: frames timing on this?
 		c.Core.QueueAttack(

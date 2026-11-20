@@ -2,6 +2,7 @@ package kuki
 
 import (
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
+	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
@@ -38,9 +39,10 @@ func (c *char) a4Healing() float64 {
 // Sanctifying Ring's abilities will be boosted based on Shinobu's Elemental Mastery:
 //
 // - DMG dealt is increased by 25% of Elemental Mastery.
-func (c *char) a4Damage() float64 {
+func (c *char) a4Damage(ai *info.AttackInfo) float64 {
 	if c.Base.Ascension < 4 {
 		return 0
 	}
-	return c.Stat(attributes.EM) * 0.25
+	em := c.Stat(attributes.EM)
+	return c.FlatDmgPart(ai, "kuki-a4", em*0.25, "em", em, "em_mult", 0.25)
 }

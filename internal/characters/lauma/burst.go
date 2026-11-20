@@ -81,11 +81,11 @@ func (c *char) initBurst() {
 
 		switch ae.Info.AttackTag {
 		case attacks.AttackTagBountifulCore, attacks.AttackTagBloom, attacks.AttackTagHyperbloom, attacks.AttackTagBurgeon:
-			ae.Info.FlatDmg += em * bloomDmgIncrease[c.TalentLvlBurst()]
-			ae.Info.FlatDmg += em * c.c2PaleHymnScalingBloom()
+			ae.Info.FlatDmg += c.FlatDmgPart(&ae.Info, "lauma-pale-hymn", em*bloomDmgIncrease[c.TalentLvlBurst()], "lauma_em", em, "em_mult", bloomDmgIncrease[c.TalentLvlBurst()])
+			ae.Info.FlatDmg += c.FlatDmgPart(&ae.Info, "lauma-c2", em*c.c2PaleHymnScalingBloom(), "lauma_em", em, "em_mult", c.c2PaleHymnScalingBloom())
 		case attacks.AttackTagDirectLunarBloom:
-			ae.Info.FlatDmg += em * lunarBloomDmgIncrease[c.TalentLvlBurst()]
-			ae.Info.FlatDmg += em * c.c2PaleHymnScalingLunarBloom()
+			ae.Info.FlatDmg += c.FlatDmgPart(&ae.Info, "lauma-pale-hymn", em*lunarBloomDmgIncrease[c.TalentLvlBurst()], "lauma_em", em, "em_mult", lunarBloomDmgIncrease[c.TalentLvlBurst()])
+			ae.Info.FlatDmg += c.FlatDmgPart(&ae.Info, "lauma-c2", em*c.c2PaleHymnScalingLunarBloom(), "lauma_em", em, "em_mult", c.c2PaleHymnScalingLunarBloom())
 		default:
 			return
 		}

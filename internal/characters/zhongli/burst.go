@@ -33,8 +33,8 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		Element:    attributes.Geo,
 		Durability: 100,
 		Mult:       burst[c.TalentLvlBurst()],
-		FlatDmg:    c.a4Burst(),
 	}
+	ai.FlatDmg = c.a4Burst(&ai)
 	r := 7.5
 	if c.Base.Cons >= 4 {
 		r = 9

@@ -41,6 +41,7 @@ func init() {
 func (c *char) Skill(p map[string]int) (action.Info, error) {
 	c.chargeEarlyCancelled = false
 
+	hp := c.MaxHP()
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       "O Tears, I Shall Repay",
@@ -50,8 +51,9 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		StrikeType: attacks.StrikeTypeDefault,
 		Element:    attributes.Hydro,
 		Durability: 25,
-		FlatDmg:    skill[c.TalentLvlSkill()] * c.MaxHP(),
+		FlatDmg:    skill[c.TalentLvlSkill()] * hp,
 	}
+	c.FlatDmgPart(&ai, "neuvillette-skill", ai.FlatDmg, "hp_mult", skill[c.TalentLvlSkill()], "hp", hp)
 	// TODO: if target is out of range then pos should be player pos + Y: 8 offset
 	skillPos := c.Core.Combat.PrimaryTarget().Pos()
 	c.Core.QueueAttack(

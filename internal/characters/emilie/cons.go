@@ -127,7 +127,8 @@ func (c *char) applyC6Bonus(ai *info.AttackInfo) {
 	default:
 		return
 	}
-	ai.FlatDmg += c.TotalAtk() * 3
+	atk := c.TotalAtk()
+	ai.FlatDmg += c.FlatDmgPart(ai, "emilie-c6", atk*3, "atk", atk, "atk_mult", 3)
 	ai.Element = attributes.Dendro
 	ai.IgnoreInfusion = true
 }

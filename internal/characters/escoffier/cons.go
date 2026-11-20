@@ -126,7 +126,8 @@ func (c *char) c2Init() {
 			return
 		}
 
-		amt := c.TotalAtk() * c2Per
+		escoAtk := c.TotalAtk()
+		amt := escoAtk * c2Per
 		c.c2Count--
 		if c.Core.Flags.LogDebug {
 			c.Core.Log.NewEvent("Escoffier C2 proc dmg add", glog.LogPreDamageMod, atk.Info.ActorIndex).
@@ -134,7 +135,7 @@ func (c *char) c2Init() {
 				Write("addition", amt).
 				Write("Cold Dishes left", c.c2Count)
 		}
-		atk.Info.FlatDmg += amt
+		atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "escoffier-c2", amt, "escoffier_atk", escoAtk, "atk_mult", c2Per)
 	}, c2Key+"-on-dmg")
 }
 

@@ -29,7 +29,8 @@ func (c *char) c1(f, travel int) {
 		Durability: 25,
 		Mult:       0,
 	}
-	ai.FlatDmg = 0.3 * c.MaxHP()
+	hp := c.MaxHP()
+	ai.FlatDmg = c.FlatDmgPart(&ai, "kokomi-c1", 0.3*hp, "hp_mult", 0.3, "hp", hp)
 
 	// TODO: Is this snapshotted/dynamic?
 	c.Core.QueueAttack(

@@ -59,8 +59,9 @@ func (c *char) kinuAttack(src int, kinu *ticker, pos info.Point) func() {
 			}
 
 			snap := c.Snapshot(&ai)
-			ai.FlatDmg = snap.Stats.TotalDEF()
-			ai.FlatDmg *= turretDefScaling[c.TalentLvlSkill()] * kinuDmgRatio
+			def := snap.Stats.TotalDEF()
+			ai.FlatDmg = c.FlatDmgPart(&ai, "chiori-kinu", def*(turretDefScaling[c.TalentLvlSkill()]*kinuDmgRatio), "def", def,
+				"def_mult", turretDefScaling[c.TalentLvlSkill()], "kinu_ratio", kinuDmgRatio)
 
 			// if the player has an attack target it will always choose this enemy
 			// so just need to make sure that it is within the search AoE

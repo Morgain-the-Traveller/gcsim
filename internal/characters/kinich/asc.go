@@ -68,12 +68,14 @@ func (c *char) a4() {
 	}, "kinich-a4")
 }
 
-func (c *char) a4Amount() float64 {
+func (c *char) a4Amount(ai *info.AttackInfo) float64 {
 	if c.Base.Ascension < 4 {
 		return 0.0
 	}
 	stacks := c.Tag(a4StackKey)
 	c.SetTag(a4StackKey, 0)
 	c.DeleteStatus(a4StackKey)
-	return 3.2 * float64(stacks) * c.TotalAtk()
+	atk := c.TotalAtk()
+	c.a4LogStacks, c.a4LogAtk = stacks, atk
+	return c.FlatDmgPart(ai, "kinich-a4", 3.2*float64(stacks)*atk, "atk_mult_per_stack", 3.2, "stacks", stacks, "atk", atk)
 }

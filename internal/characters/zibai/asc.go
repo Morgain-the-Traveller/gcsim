@@ -39,7 +39,7 @@ func (c *char) a1OnSkill() {
 	c.AddStatus(a1Key, 4*60, true)
 }
 
-func (c *char) a1StrideBonusDmg() float64 {
+func (c *char) a1StrideBonusDmg(ai *info.AttackInfo) float64 {
 	if c.Base.Ascension < 1 {
 		return 0.0
 	}
@@ -47,7 +47,9 @@ func (c *char) a1StrideBonusDmg() float64 {
 		return 0.0
 	}
 
-	return (0.6 + c.c2A4Mult()) * c.TotalDef(false)
+	c2 := c.c2A4Mult()
+	def := c.TotalDef(false)
+	return c.FlatDmgPart(ai, "zibai-a1", (0.6+c2)*def, "def_mult", 0.6, "c2_def_mult", c2, "def", def)
 }
 
 // Other Geo party members increase Zibai's DEF by 15% each. Hydro party members increase her

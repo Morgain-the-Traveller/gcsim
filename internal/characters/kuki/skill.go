@@ -55,8 +55,9 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		Element:    attributes.Electro,
 		Durability: 25,
 		Mult:       skill[c.TalentLvlSkill()],
-		FlatDmg:    c.Stat(attributes.EM) * 0.25,
 	}
+	em := c.Stat(attributes.EM)
+	ai.FlatDmg = c.FlatDmgPart(&ai, "kuki-a4", em*0.25, "em", em, "em_mult", 0.25)
 	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 4), skillHitmark, skillHitmark)
 
 	// C2: Grass Ring of Sanctification's duration is increased by 3s.
@@ -117,8 +118,8 @@ func (c *char) bellTick(src int) func() {
 			Element:    attributes.Electro,
 			Durability: 25,
 			Mult:       skilldot[c.TalentLvlSkill()],
-			FlatDmg:    c.a4Damage(),
 		}
+		ai.FlatDmg = c.a4Damage(&ai)
 		// trigger damage
 		// TODO: Check for snapshots
 		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 4), 2, 2, c.particleCB)

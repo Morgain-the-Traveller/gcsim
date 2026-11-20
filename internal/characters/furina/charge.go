@@ -48,7 +48,7 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 		var c6cb info.AttackCBFunc
 		// TODO: Check if DMG bonus still applies if c6 runs out between start of CA and the hit
 		if c.Base.Cons >= 6 && c.StatusIsActive(c6Key) {
-			ai.FlatDmg = c.c6BonusDMG()
+			ai.FlatDmg = c.c6BonusDMG(&ai)
 			c6cb = c.c6cb
 			ai.Element = attributes.Hydro
 			ai.IgnoreInfusion = true

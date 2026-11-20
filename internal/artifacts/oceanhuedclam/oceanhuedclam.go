@@ -117,6 +117,7 @@ func NewSet(c *core.Core, char *character.CharWrapper, count int, param map[stri
 						IgnoreDefPercent: 1,
 						FlatDmg:          s.bubbleHealStacks * .9,
 					}
+					c.FlatDmgPart(&atk, "oceanhuedclam-4pc", atk.FlatDmg, "healing", s.bubbleHealStacks, "healing_mult", .9)
 					// snapshot -1 since we don't need stats
 					c.QueueAttack(atk, combat.NewCircleHitOnTarget(c.Combat.Player(), nil, 6), -1, 1)
 

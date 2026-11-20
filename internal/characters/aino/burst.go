@@ -59,7 +59,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 			} else {
 				pos = info.CalcRandomPointFromCenter(burstArea.Shape.Pos(), 1.5, 9, c.Core.Rand)
 			}
-			ai.FlatDmg = c.a4Dmg()
+			ai.FlatDmg = c.a4Dmg(&ai)
 			// TODO: Aino burst travel time
 			c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(pos, nil, radius), 0, 10)
 		}, i+burstStart)

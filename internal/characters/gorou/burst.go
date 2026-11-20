@@ -39,9 +39,9 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 			Element:    attributes.Geo,
 			Durability: 25,
 			Mult:       burst[c.TalentLvlBurst()],
-			FlatDmg:    c.a4Burst(),
 			UseDef:     true,
 		}
+		ai.FlatDmg = c.a4Burst(&ai)
 		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5), 0, 0)
 
 		// Q General's Glory:
@@ -119,9 +119,9 @@ func (c *char) gorouCrystalCollapse(src int) func() {
 			Element:    attributes.Geo,
 			Durability: 25,
 			Mult:       burstTick[c.TalentLvlBurst()],
-			FlatDmg:    c.a4Burst(),
 			UseDef:     true,
 		}
+		ai.FlatDmg = c.a4Burst(&ai)
 		collapseArea := combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 8)
 		enemy := c.Core.Combat.ClosestEnemyWithinArea(collapseArea, nil)
 		if enemy != nil {

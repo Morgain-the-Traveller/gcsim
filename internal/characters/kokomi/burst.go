@@ -50,14 +50,15 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		Durability: 50,
 		Mult:       0,
 	}
-	ai.FlatDmg = burstDmg[c.TalentLvlBurst()] * c.MaxHP()
+	hp := c.MaxHP()
+	ai.FlatDmg = c.FlatDmgPart(&ai, "kokomi-burst-dmg", burstDmg[c.TalentLvlBurst()]*hp, "hp_mult", burstDmg[c.TalentLvlBurst()], "hp", hp)
 
 	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5), burstHitmark, burstHitmark)
 
 	c.Core.Status.Add(burstKey, 10*60)
 
 	// update jellyfish flat damage
-	c.skillFlatDmg = c.burstDmgBonus(attacks.AttackTagElementalArt)
+	c.setSkillFlatDmg()
 
 	if c.Base.Ascension >= 1 {
 		c.Core.Tasks.Add(c.a1, 46)
@@ -89,19 +90,32 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 }
 
 // Helper function for determining whether burst damage bonus should apply
-func (c *char) burstDmgBonus(a attacks.AttackTag) float64 {
+// burstDmgBonus returns the burst's bonus for ai's attack tag (logged as a flat DMG part).
+func (c *char) burstDmgBonus(ai *info.AttackInfo) float64 {
+	mult, hp := c.burstDmgBonusOf(ai.AttackTag)
+	return c.FlatDmgPart(ai, "kokomi-burst", mult*hp, "hp_mult", mult, "hp", hp)
+}
+
+// setSkillFlatDmg keeps the burst's bonus to the jellyfish (and its factors, for the log).
+func (c *char) setSkillFlatDmg() {
+	c.skillFlatDmgMult, c.skillFlatDmgHP = c.burstDmgBonusOf(attacks.AttackTagElementalArt)
+	c.skillFlatDmg = c.skillFlatDmgMult * c.skillFlatDmgHP
+}
+
+// burstDmgBonusOf returns the talent value and Max HP of the burst's bonus for attack tag a (0, 0 for none).
+func (c *char) burstDmgBonusOf(a attacks.AttackTag) (float64, float64) {
 	if c.Core.Status.Duration("kokomiburst") == 0 {
-		return 0
+		return 0, 0
 	}
 	switch a {
 	case attacks.AttackTagNormal:
-		return burstBonusNormal[c.TalentLvlBurst()] * c.MaxHP()
+		return burstBonusNormal[c.TalentLvlBurst()], c.MaxHP()
 	case attacks.AttackTagExtra:
-		return burstBonusCharge[c.TalentLvlBurst()] * c.MaxHP()
+		return burstBonusCharge[c.TalentLvlBurst()], c.MaxHP()
 	case attacks.AttackTagElementalArt:
-		return burstBonusSkill[c.TalentLvlBurst()] * c.MaxHP()
+		return burstBonusSkill[c.TalentLvlBurst()], c.MaxHP()
 	default:
-		return 0
+		return 0, 0
 	}
 }
 
@@ -159,7 +173,7 @@ func (c *char) onExitField() {
 		// update jellyfish flat damage. regardless if burst is active or not
 		if prev == c.Index() {
 			c.swapEarlyF = c.Core.F
-			c.skillFlatDmg = c.burstDmgBonus(attacks.AttackTagElementalArt)
+			c.setSkillFlatDmg()
 		}
 		c.Core.Status.Delete("kokomiburst")
 	}, "kokomi-exit")

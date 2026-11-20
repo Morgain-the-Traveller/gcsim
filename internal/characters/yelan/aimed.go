@@ -62,6 +62,7 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 		c.breakthrough = false
 		c.Core.Log.NewEvent("breakthrough state deleted", glog.LogCharacterEvent, c.Index())
 
+		hp := c.MaxHP()
 		ai := info.AttackInfo{
 			ActorIndex:   c.Index(),
 			Abil:         "Breakthrough Barb",
@@ -71,9 +72,10 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 			StrikeType:   attacks.StrikeTypePierce,
 			Element:      attributes.Hydro,
 			Durability:   25,
-			FlatDmg:      barb[c.TalentLvlAttack()] * c.MaxHP(),
+			FlatDmg:      barb[c.TalentLvlAttack()] * hp,
 			HitWeakPoint: weakspot == 1,
 		}
+		c.FlatDmgPart(&ai, "yelan-breakthrough-barb", ai.FlatDmg, "hp_mult", barb[c.TalentLvlAttack()], "hp", hp)
 		c.Core.QueueAttack(
 			ai,
 			combat.NewCircleHit(

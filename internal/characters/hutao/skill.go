@@ -137,7 +137,8 @@ func (c *char) bbtickfunc(src int, trg *enemy.Enemy) func() {
 		}
 		// if cons 2, add flat dmg
 		if c.Base.Cons >= 2 {
-			ai.FlatDmg += c.MaxHP() * 0.1
+			hp := c.MaxHP()
+			ai.FlatDmg += c.FlatDmgPart(&ai, "hutao-c2", hp*0.1, "hp", hp, "hp_mult", 0.1)
 		}
 		c.Core.QueueAttack(ai, combat.NewSingleTargetHit(trg.Key()), 0, 0)
 

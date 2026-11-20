@@ -48,7 +48,8 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 			Element:    attributes.Hydro,
 			Durability: 25,
 		}
-		ai.FlatDmg = barb[c.TalentLvlAttack()] * c.MaxHP() * 1.56
+		hp := c.MaxHP()
+		ai.FlatDmg = c.FlatDmgPart(&ai, "yelan-c6", barb[c.TalentLvlAttack()]*hp*1.56, "hp_mult", barb[c.TalentLvlAttack()], "hp", hp, "c6_mult", 1.56)
 
 		for i := range attack[c.NormalCounter] {
 			c.c6count++

@@ -239,7 +239,7 @@ func (c *char) gravityTick(clearGravity bool) {
 
 	for _, delay := range skillHitmarks[maxReaction] {
 		c.QueueCharTask(func() {
-			ai.FlatDmg = c.c4OnGravityTickFlatDMG(maxReaction)
+			ai.FlatDmg = c.c4OnGravityTickFlatDMG(&ai, maxReaction)
 			c.Core.QueueAttack(ai, ap, 0, travel)
 		}, delay)
 	}

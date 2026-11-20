@@ -77,7 +77,7 @@ func NewSet(c *core.Core, char *character.CharWrapper, count int, param map[stri
 		snATK := char.TotalAtk()
 		if c.F < s.procExpireF {
 			dmgAdded = snATK * 0.7
-			atk.Info.FlatDmg += dmgAdded
+			atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "echoes-4pc", dmgAdded, "atk", snATK, "atk_mult", 0.7)
 			c.Log.NewEvent("echoes 4pc adding dmg", glog.LogArtifactEvent, char.Index()).
 				Write("dmg_added", dmgAdded).
 				Write("buff_expiry", s.procExpireF).
@@ -103,7 +103,7 @@ func NewSet(c *core.Core, char *character.CharWrapper, count int, param map[stri
 		}
 
 		dmgAdded = snATK * 0.7
-		atk.Info.FlatDmg += dmgAdded
+		atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "echoes-4pc", dmgAdded, "atk", snATK, "atk_mult", 0.7)
 
 		s.procExpireF = c.F + procDuration
 		s.icd = c.F + 12 // 0.2s

@@ -125,7 +125,7 @@ func (c *char) a4() {
 			Write("ratio", c.a4Ratio).
 			Write("addition", amt)
 
-		ae.Info.FlatDmg += amt
+		ae.Info.FlatDmg += c.FlatDmgPart(&ae.Info, "xianyun-a4", amt, "xianyun_atk", c.a4Atk, "atk_mult", c.a4Ratio, "cap", c.a4Max)
 		c.AddStatus(a4ICDKey, 0.4*60, true)
 	}, "xianyun-starwicker-hook")
 }

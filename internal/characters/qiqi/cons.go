@@ -191,14 +191,15 @@ func (c *char) c6Init() {
 		}
 
 		c.c6Stacks -= 1
-		amt := 6 * c.TotalAtk()
+		qiqiAtk := c.TotalAtk()
+		amt := 6 * qiqiAtk
 		if c.Core.Flags.LogDebug {
 			c.Core.Log.NewEvent("Qiqi C6 proc dmg add", glog.LogPreDamageMod, atk.Info.ActorIndex).
 				Write("before", atk.Info.FlatDmg).
 				Write("addition", amt).
 				Write("c6 stacks left", c.c6Stacks)
 		}
-		atk.Info.FlatDmg += amt
+		atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "qiqi-c6", amt, "qiqi_atk", qiqiAtk, "atk_mult", 6)
 	}, "qiqi-c6-dmg")
 }
 

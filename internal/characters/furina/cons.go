@@ -51,17 +51,19 @@ func (c *char) c4energy() {
 	c.AddEnergy(c4Key, 4)
 }
 
-func (c *char) c6BonusDMG() float64 {
+func (c *char) c6BonusDMG(ai *info.AttackInfo) float64 {
 	scaleHP := 0.18
 	if c.arkhe == pneuma {
 		scaleHP += 0.25
 	}
-	return scaleHP * c.MaxHP()
+	hp := c.MaxHP()
+	return c.FlatDmgPart(ai, "furina-c6", scaleHP*hp, "hp_mult", scaleHP, "hp", hp)
 }
 
-func (c *char) c6BonusDMGNoExtra() float64 {
+func (c *char) c6BonusDMGNoExtra(ai *info.AttackInfo) float64 {
 	scaleHP := 0.18
-	return scaleHP * c.MaxHP()
+	hp := c.MaxHP()
+	return c.FlatDmgPart(ai, "furina-c6", scaleHP*hp, "hp_mult", scaleHP, "hp", hp)
 }
 
 func (c *char) c6cb(a info.AttackCB) {

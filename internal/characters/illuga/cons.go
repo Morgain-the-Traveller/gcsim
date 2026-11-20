@@ -92,8 +92,10 @@ func (c *char) c2Hit() {
 		Durability: 25,
 	}
 
-	ai.FlatDmg += c.Stat(attributes.EM) * 4
-	ai.FlatDmg += c.TotalDef(false) * 2
+	em := c.Stat(attributes.EM)
+	ai.FlatDmg += c.FlatDmgPart(&ai, "illuga-c2-em", em*4, "em", em, "em_mult", 4)
+	def := c.TotalDef(false)
+	ai.FlatDmg += c.FlatDmgPart(&ai, "illuga-c2-def", def*2, "def", def, "def_mult", 2)
 
 	c.Core.QueueAttack(
 		ai,

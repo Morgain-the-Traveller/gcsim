@@ -33,12 +33,12 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 		Element:            attributes.Physical,
 		Durability:         25,
 		Mult:               charge[c.TalentLvlAttack()],
-		FlatDmg:            c.a4Attacks(),
 		HitlagHaltFrames:   0.06 * 60,
 		HitlagFactor:       0.01,
 		CanBeDefenseHalted: true,
 		IsDeployable:       true,
 	}
+	ai.FlatDmg = c.a4Attacks(&ai)
 	c.Core.QueueAttack(
 		ai,
 		combat.NewCircleHit(

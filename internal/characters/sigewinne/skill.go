@@ -175,6 +175,7 @@ func (c *char) surgingBladeTask(target info.Target) {
 	}
 	c.AddStatus(skillAlignedICDKey, skillAlignedICD, true)
 
+	hp := c.MaxHP()
 	aiThorn := info.AttackInfo{
 		ActorIndex:   c.Index(),
 		Abil:         "Spiritbreath Thorn (" + c.Base.Key.String() + ")",
@@ -184,9 +185,10 @@ func (c *char) surgingBladeTask(target info.Target) {
 		StrikeType:   attacks.StrikeTypePierce,
 		Element:      attributes.Hydro,
 		Durability:   0,
-		FlatDmg:      surgingBladeDMG[c.TalentLvlSkill()] * c.MaxHP(),
+		FlatDmg:      surgingBladeDMG[c.TalentLvlSkill()] * hp,
 		HitlagFactor: 0.01,
 	}
+	c.FlatDmgPart(&aiThorn, "sigewinne-spiritbreath-thorn", aiThorn.FlatDmg, "hp_mult", surgingBladeDMG[c.TalentLvlSkill()], "hp", hp)
 	c.Core.QueueAttack(
 		aiThorn,
 		combat.NewCircleHitOnTarget(target, nil, 3),
@@ -301,6 +303,7 @@ func (c *char) particleCB(ac info.AttackCB) {
 }
 
 func (c *char) generateSkillSnapshot() {
+	hp := c.MaxHP()
 	c.skillAttackInfo = info.AttackInfo{
 		ActorIndex:   c.Index(),
 		Abil:         "Rebound Hydrotherapy",
@@ -310,8 +313,9 @@ func (c *char) generateSkillSnapshot() {
 		StrikeType:   attacks.StrikeTypeDefault,
 		Element:      attributes.Hydro,
 		Durability:   25,
-		FlatDmg:      bolsteringBubblebalmDMG[c.TalentLvlSkill()] * c.MaxHP(),
+		FlatDmg:      bolsteringBubblebalmDMG[c.TalentLvlSkill()] * hp,
 		HitlagFactor: 0.02,
 	}
+	c.FlatDmgPart(&c.skillAttackInfo, "sigewinne-skill", c.skillAttackInfo.FlatDmg, "hp_mult", bolsteringBubblebalmDMG[c.TalentLvlSkill()], "hp", hp)
 	c.skillSnapshot = c.Snapshot(&c.skillAttackInfo)
 }

@@ -27,8 +27,9 @@ func (c *char) c4() {
 			return
 		}
 
-		dmgAdded := 0.05 * c.MaxHP()
-		ae.Info.FlatDmg += dmgAdded
+		hp := c.MaxHP()
+		dmgAdded := 0.05 * hp
+		ae.Info.FlatDmg += c.FlatDmgPart(&ae.Info, "layla-c4", dmgAdded, "layla_hp", hp, "hp_mult", 0.05)
 
 		c.QueueCharTask(func() { char.DeleteStatus(c4Key) }, 0.05*60)
 

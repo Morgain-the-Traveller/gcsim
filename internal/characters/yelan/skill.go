@@ -38,6 +38,7 @@ When her rapid movement ends, the Lifeline will explode, dealing Hydro DMG to th
 *
 */
 func (c *char) Skill(p map[string]int) (action.Info, error) {
+	hp := c.MaxHP()
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       "Lingering Lifeline",
@@ -48,8 +49,9 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		Element:    attributes.Hydro,
 		Durability: 25,
 		Mult:       0,
-		FlatDmg:    skill[c.TalentLvlSkill()] * c.MaxHP(),
+		FlatDmg:    skill[c.TalentLvlSkill()] * hp,
 	}
+	c.FlatDmgPart(&ai, "yelan-skill", ai.FlatDmg, "hp_mult", skill[c.TalentLvlSkill()], "hp", hp)
 
 	// clear all existing tags
 	for _, t := range c.Core.Combat.Enemies() {

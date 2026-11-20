@@ -95,7 +95,8 @@ func (c *char) summonSpiritvein() {
 		Mult:       burstAtk[c.TalentLvlBurst()],
 	}
 	if c.Base.Cons >= 6 {
-		ai.FlatDmg = c.MaxHP() * 0.08
+		hp := c.MaxHP()
+		ai.FlatDmg = c.FlatDmgPart(&ai, "baizhu-c6", hp*0.08, "hp", hp, "hp_mult", 0.08)
 	}
 
 	c.Core.QueueAttack(

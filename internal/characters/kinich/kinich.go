@@ -16,6 +16,9 @@ import (
 
 type char struct {
 	*tmpl.Character
+	// the last A4 bonus's factors, for the log of the C6 cannon that copies it
+	a4LogStacks              int
+	a4LogAtk                 float64
 	nightsoulState           *nightsoul.State
 	nightsoulSrc             int
 	ajawSrc                  int

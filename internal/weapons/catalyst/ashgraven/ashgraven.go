@@ -44,6 +44,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			return
 		}
 		char.AddStatus(icdKey, 15*60, true)
+		maxHP := char.MaxHP()
 		ai := info.AttackInfo{
 			ActorIndex: char.Index(),
 			Abil:       "Ash-Graven Drinking Horn Proc",
@@ -53,8 +54,9 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			StrikeType: attacks.StrikeTypeDefault,
 			Element:    attributes.Physical,
 			Durability: 100,
-			FlatDmg:    char.MaxHP() * hp,
+			FlatDmg:    maxHP * hp,
 		}
+		c.FlatDmgPart(&ai, "ashgraven", ai.FlatDmg, "hp", maxHP, "hp_mult", hp)
 		c.QueueAttack(ai, combat.NewCircleHitOnTarget(t, nil, 3), 0, 1)
 	}, fmt.Sprintf("ashgraven-%v", char.Base.Key.String()))
 	return w, nil

@@ -138,8 +138,10 @@ func (c *char) reathermoonRingsDetail(abilName string, hitmarks []int) {
 		HitlagFactor:       0.01,
 		CanBeDefenseHalted: true,
 	}
+	var a4EM float64
 	if c.Base.Ascension >= 4 {
-		ai.FlatDmg = c.Stat(attributes.EM) * 3.09
+		a4EM = c.Stat(attributes.EM)
+		ai.FlatDmg = a4EM * 3.09
 	}
 
 	target := c.Core.Combat.PrimaryTarget()
@@ -151,6 +153,7 @@ func (c *char) reathermoonRingsDetail(abilName string, hitmarks []int) {
 		ai.Mult = ring[c.TalentLvlSkill()]
 
 		ap := combat.NewSingleTargetHit(target.Key())
+		c.FlatDmgPart(&ai, "lanyan-a4", ai.FlatDmg, "em", a4EM, "em_mult", 3.09)
 		c.Core.QueueAttack(ai, ap, hitmark, hitmark, c.particleCB)
 
 		if c.Base.Ascension >= 1 && c.absorbedElement != attributes.Anemo {
@@ -159,6 +162,7 @@ func (c *char) reathermoonRingsDetail(abilName string, hitmarks []int) {
 			ai.ICDGroup = attacks.ICDGroupLanyanRingAttackMix
 			ai.Element = c.absorbedElement
 			ai.Mult *= 0.5
+			c.FlatDmgPart(&ai, "lanyan-a4", ai.FlatDmg, "em", a4EM, "em_mult", 3.09)
 			c.Core.QueueAttack(ai, ap, hitmark, hitmark, c.particleCB)
 		}
 

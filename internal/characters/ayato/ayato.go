@@ -86,8 +86,9 @@ func (c *char) Snapshot(ai *info.AttackInfo) info.Snapshot {
 			return ds
 		}
 		// add namisen stack
-		flatdmg := c.MaxHP() * skillpp[c.TalentLvlSkill()] * float64(c.stacks)
-		ai.FlatDmg += flatdmg
+		hp := c.MaxHP()
+		flatdmg := hp * skillpp[c.TalentLvlSkill()] * float64(c.stacks)
+		ai.FlatDmg += c.FlatDmgPart(ai, "ayato-namisen", flatdmg, "hp", hp, "hp_mult_per_stack", skillpp[c.TalentLvlSkill()], "stacks", c.stacks)
 		c.Core.Log.NewEvent("namisen add damage", glog.LogCharacterEvent, c.Index()).
 			Write("damage_added", flatdmg).
 			Write("stacks", c.stacks).

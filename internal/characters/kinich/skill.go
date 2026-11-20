@@ -132,8 +132,8 @@ func (c *char) ScalespikerCannon(p map[string]int) (action.Info, error) {
 		Element:        attributes.Dendro,
 		Durability:     25,
 		Mult:           scalespikerCannon[c.TalentLvlSkill()],
-		FlatDmg:        c.a4Amount(),
 	}
+	ai.FlatDmg = c.a4Amount(&ai)
 
 	target := c.Core.Combat.PrimaryTarget()
 	radius := 3.0

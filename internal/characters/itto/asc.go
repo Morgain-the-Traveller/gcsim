@@ -64,6 +64,7 @@ func (c *char) a4(ai *info.AttackInfo) {
 	if c.Base.Ascension < 4 {
 		return
 	}
-	ai.FlatDmg = c.TotalDef(false) * 0.35
+	def := c.TotalDef(false)
+	ai.FlatDmg = c.FlatDmgPart(ai, "itto-a4", def*0.35, "def", def, "def_mult", 0.35)
 	c.Core.Log.NewEvent("itto-a4 applied", glog.LogCharacterEvent, c.Index())
 }

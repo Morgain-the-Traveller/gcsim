@@ -151,6 +151,7 @@ func (c *char) burstInit() {
 }
 
 func (c *char) Burst(p map[string]int) (action.Info, error) {
+	hp := c.MaxHP()
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       "Let the People Rejoice",
@@ -160,8 +161,9 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		StrikeType: attacks.StrikeTypeDefault,
 		Element:    attributes.Hydro,
 		Durability: 25,
-		FlatDmg:    c.MaxHP() * burstDMG[c.TalentLvlBurst()],
+		FlatDmg:    hp * burstDMG[c.TalentLvlBurst()],
 	}
+	c.FlatDmgPart(&ai, "furina-burst", ai.FlatDmg, "hp", hp, "hp_mult", burstDMG[c.TalentLvlBurst()])
 
 	c.curFanfare = 0
 	c.DeleteStatus(burstKey)

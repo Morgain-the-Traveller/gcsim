@@ -52,8 +52,9 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			}, 6) // icd starts 6 frames after
 			char.AddStatus(durationKey, 6, false)
 		}
-		damageAdd := char.TotalDef(false) * defPer
-		atk.Info.FlatDmg += damageAdd
+		def := char.TotalDef(false)
+		damageAdd := def * defPer
+		atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "cinnabar", damageAdd, "def", def, "def_mult", defPer)
 
 		c.Log.NewEvent("Cinnabar Spindle proc dmg add", glog.LogPreDamageMod, char.Index()).
 			Write("damage_added", damageAdd)

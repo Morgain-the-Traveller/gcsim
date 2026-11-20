@@ -49,8 +49,8 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 			Element:    attributes.Geo,
 			Durability: 25,
 			Mult:       skill[c.TalentLvlSkill()],
-			FlatDmg:    c.a4Skill(),
 		}
+		ai.FlatDmg = c.a4Skill(&ai)
 		c.eFieldArea = combat.NewCircleHitOnTarget(c.Core.Combat.Player(), info.Point{Y: 2}, 8)
 		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.eFieldArea.Shape.Pos(), nil, 5), 0, 0, c.particleCB)
 

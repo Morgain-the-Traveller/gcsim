@@ -44,7 +44,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 
 	c.QueueCharTask(func() {
 		// the BoL can change during the burst
-		ai.FlatDmg += c.c6Amount()
+		ai.FlatDmg += c.c6Amount(&ai)
 		c.Core.QueueAttack(ai, skillArea, 0, 0)
 	}, burstHitmarks)
 

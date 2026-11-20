@@ -50,8 +50,9 @@ func (c *char) c4() {
 			Element:    attributes.Electro,
 			Durability: 25,
 			Mult:       0,
-			FlatDmg:    c.MaxHP() * 0.097,
 		}
+		hp := c.MaxHP()
+		ai.FlatDmg = c.FlatDmgPart(&ai, "kuki-c4", hp*0.097, "hp", hp, "hp_mult", 0.097)
 		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(trg, nil, 2), 5, 5, c.particleCB)
 	}, "kuki-c4")
 }

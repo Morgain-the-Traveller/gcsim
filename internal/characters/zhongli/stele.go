@@ -12,7 +12,8 @@ import (
 const particleICDKey = "zhongli-particle-icd"
 
 func (c *char) newStele(dur int) {
-	flat := c.a4Skill()
+	hp := c.a4SkillHP()
+	flat := 0.019 * hp
 	// deal damage when created
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
@@ -27,6 +28,7 @@ func (c *char) newStele(dur int) {
 		Mult:       skill[c.TalentLvlSkill()],
 		FlatDmg:    flat,
 	}
+	c.FlatDmgPart(&ai, "zhongli-a4", flat, "hp_mult", 0.019, "hp", hp)
 	steleDir := c.Core.Combat.Player().Direction()
 	stelePos := info.CalcOffsetPoint(c.Core.Combat.Player().Pos(), info.Point{Y: 3}, steleDir)
 	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(stelePos, nil, 2), 0, 0, c.particleCB())
@@ -69,6 +71,7 @@ func (c *char) newStele(dur int) {
 		Mult:       skillTick[c.TalentLvlSkill()],
 		FlatDmg:    flat,
 	}
+	c.FlatDmgPart(&aiSnap, "zhongli-a4", flat, "hp_mult", 0.019, "hp", hp)
 	snap := c.Snapshot(&aiSnap)
 	c.steleSnapshot = info.AttackEvent{
 		Info:        aiSnap,

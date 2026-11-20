@@ -143,7 +143,8 @@ func (c *char) c4Init() {
 			return
 		}
 
-		amt := 0.65 * c.TotalDef(false)
+		xilonenDef := c.TotalDef(false)
+		amt := 0.65 * xilonenDef
 		char.SetTag(c4key, char.Tag(c4key)-1)
 
 		c.Core.Log.NewEvent("xilonen c4 proc dmg add", glog.LogPreDamageMod, atk.Info.ActorIndex).
@@ -152,7 +153,7 @@ func (c *char) c4Init() {
 			Write("effect_ends_at", c.StatusExpiry(c4key)).
 			Write("c4_left", char.Tag(c4key))
 
-		atk.Info.FlatDmg += amt
+		atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "xilonen-c4", amt, "xilonen_def", xilonenDef, "def_mult", 0.65)
 	}, fmt.Sprintf("%s-hook", c4key))
 }
 
@@ -214,11 +215,12 @@ func (c *char) c6FlatDmg() {
 				return nil
 			}
 
-			amt := c.TotalDef(false) * 3.0
+			def := c.TotalDef(false)
+			amt := def * 3.0
 			c.Core.Log.NewEvent("c6 proc dmg add", glog.LogPreDamageMod, c.Index()).
 				Write("amt", amt)
 
-			atk.Info.FlatDmg += amt
+			atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "xilonen-c6", amt, "def", def, "def_mult", 3.0)
 			return nil
 		},
 	})

@@ -79,8 +79,9 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		Element:    attributes.Pyro,
 		Durability: 25,
 		Mult:       skill[c.TalentLvlSkill()],
-		FlatDmg:    c.c1FlatDmgRatioE * c.MaxHP(),
 	}
+	hp := c.MaxHP()
+	ai.FlatDmg = c.FlatDmgPart(&ai, "dehya-c1", c.c1FlatDmgRatioE*hp, "c1_hp_mult", c.c1FlatDmgRatioE, "hp", hp)
 	// TODO: damage frame
 	c.skillSnapshot = c.Snapshot(&ai)
 
@@ -157,10 +158,11 @@ func (c *char) skillRecast() (action.Info, error) {
 		Element:          attributes.Pyro,
 		Durability:       25,
 		Mult:             skillReposition[c.TalentLvlSkill()],
-		FlatDmg:          c.c1FlatDmgRatioE * c.MaxHP(),
 		HitlagHaltFrames: 0.02 * 60,
 		HitlagFactor:     0.01,
 	}
+	hp := c.MaxHP()
+	ai.FlatDmg = c.FlatDmgPart(&ai, "dehya-c1", c.c1FlatDmgRatioE*hp, "c1_hp_mult", c.c1FlatDmgRatioE, "hp", hp)
 
 	// pick up field at start
 	c.pickUpField()
@@ -224,11 +226,13 @@ func (c *char) addField(dur int) {
 		Element:          attributes.Pyro,
 		Durability:       25,
 		Mult:             skillDotAtk[c.TalentLvlSkill()],
-		FlatDmg:          (c.c1FlatDmgRatioE + skillDotHP[c.TalentLvlSkill()]) * c.MaxHP(),
 		HitlagHaltFrames: 0.02 * 60,
 		HitlagFactor:     0.01,
 		IsDeployable:     true,
 	}
+	hp := c.MaxHP()
+	c.skillAttackInfo.FlatDmg = c.FlatDmgPart(&c.skillAttackInfo, "dehya-skill-dot", (c.c1FlatDmgRatioE+skillDotHP[c.TalentLvlSkill()])*hp,
+		"hp_mult", skillDotHP[c.TalentLvlSkill()], "c1_hp_mult", c.c1FlatDmgRatioE, "hp", hp)
 	c.skillSnapshot = c.Snapshot(&c.skillAttackInfo)
 }
 

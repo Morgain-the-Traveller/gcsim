@@ -103,8 +103,8 @@ func (c *char) a1TapestrySetup() {
 			Mult:       thrustAtkScaling[c.TalentLvlSkill()],
 		}
 		snap := c.Snapshot(&ai)
-		ai.FlatDmg = snap.Stats.TotalDEF()
-		ai.FlatDmg *= thrustDefScaling[c.TalentLvlSkill()]
+		def := snap.Stats.TotalDEF()
+		ai.FlatDmg = c.FlatDmgPart(&ai, "chiori-thrust", def*thrustDefScaling[c.TalentLvlSkill()], "def", def, "def_mult", thrustDefScaling[c.TalentLvlSkill()])
 		c.Core.QueueAttackWithSnap(ai, snap, combat.NewCircleHitOnTarget(t, nil, 2.5), 1)
 
 		// increment attack count and delete seize the moment if reached limit

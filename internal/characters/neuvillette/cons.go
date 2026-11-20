@@ -124,8 +124,10 @@ func (c *char) c6cb(a info.AttackCB) {
 		StrikeType: attacks.StrikeTypePierce,
 		Element:    attributes.Hydro,
 		Durability: 25,
-		FlatDmg:    0.1 * c.MaxHP() * a1Multipliers[c.countA1()],
 	}
+	hp := c.MaxHP()
+	n := c.countA1()
+	ai.FlatDmg = c.FlatDmgPart(&ai, "neuvillette-c6", 0.1*hp*a1Multipliers[n], "hp_mult", 0.1, "hp", hp, "a1_stacks", n, "a1_mult", a1Multipliers[n])
 	// C6 projectile stops on first target hit, with 0.5 rad sphere hitbox.
 	// Because we don't simulate the projectile, it's just a circle hit
 	ap := combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 0.5)

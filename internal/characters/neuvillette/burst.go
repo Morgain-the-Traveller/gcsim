@@ -42,6 +42,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	c.chargeEarlyCancelled = false
 	player := c.Core.Combat.Player()
 
+	hp := c.MaxHP()
 	aiInitialHit := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       "O Tides, I Have Returned: Skill DMG",
@@ -51,8 +52,10 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		StrikeType: attacks.StrikeTypeDefault,
 		Element:    attributes.Hydro,
 		Durability: 25,
-		FlatDmg:    burst[c.TalentLvlBurst()] * c.MaxHP(),
+		FlatDmg:    burst[c.TalentLvlBurst()] * hp,
 	}
+	c.FlatDmgPart(&aiInitialHit, "neuvillette-burst", aiInitialHit.FlatDmg, "hp_mult", burst[c.TalentLvlBurst()], "hp", hp)
+	hp = c.MaxHP()
 	aiWaterfall := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       "O Tides, I Have Returned: Waterfall DMG",
@@ -62,8 +65,9 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		StrikeType: attacks.StrikeTypeDefault,
 		Element:    attributes.Hydro,
 		Durability: 25,
-		FlatDmg:    burstWaterfall[c.TalentLvlBurst()] * c.MaxHP(),
+		FlatDmg:    burstWaterfall[c.TalentLvlBurst()] * hp,
 	}
+	c.FlatDmgPart(&aiWaterfall, "neuvillette-burst-waterfall", aiWaterfall.FlatDmg, "hp_mult", burstWaterfall[c.TalentLvlBurst()], "hp", hp)
 	for i := range 3 {
 		dropletCount := 3 - i
 		ai := aiInitialHit

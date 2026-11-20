@@ -126,8 +126,8 @@ func (c *char) shootStars(src int, last info.Enemy, particleCB info.AttackCBFunc
 			Element:    attributes.Cryo,
 			Durability: 25,
 			Mult:       starDmg[c.TalentLvlSkill()],
-			FlatDmg:    c.a4(),
 		}
+		ai.FlatDmg = c.a4(&ai)
 
 		done := false
 		c2CB := func(_ info.AttackCB) {

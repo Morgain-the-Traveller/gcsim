@@ -60,17 +60,18 @@ func (c *char) c4Burst() {
 	c.AddStatus(c4Status, 15*60, true)
 }
 
-func (c *char) c4FlatBonus() float64 {
+func (c *char) c4FlatBonus(ai *info.AttackInfo) float64 {
 	if c.Base.Cons < 4 {
 		return 0
 	}
 	if !c.StatusIsActive(c4Status) {
 		return 0
 	}
-	bonus := min(c.TotalAtk()*5, 20000)
+	atk := c.TotalAtk()
+	bonus := min(atk*5, 20000)
 	c.Core.Log.NewEventBuildMsg(glog.LogCharacterEvent, c.Index(), "varesa c4 flat dmg bonus").
 		Write("bonus", bonus)
-	return bonus
+	return c.FlatDmgPart(ai, "varesa-c4", bonus, "atk", atk, "atk_mult", 5, "cap", 20000)
 }
 
 func (c *char) c4CB(a info.AttackCB) {

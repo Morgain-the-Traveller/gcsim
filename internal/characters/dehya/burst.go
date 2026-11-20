@@ -76,8 +76,10 @@ func (c *char) burstPunchFunc(src int) func() {
 			Element:    attributes.Pyro,
 			Durability: 25,
 			Mult:       burstPunchAtk[c.TalentLvlBurst()],
-			FlatDmg:    (c.c1FlatDmgRatioQ + burstPunchHP[c.TalentLvlBurst()]) * c.MaxHP(),
 		}
+		hp := c.MaxHP()
+		ai.FlatDmg = c.FlatDmgPart(&ai, "dehya-burst-punch", (c.c1FlatDmgRatioQ+burstPunchHP[c.TalentLvlBurst()])*hp,
+			"hp_mult", burstPunchHP[c.TalentLvlBurst()], "c1_hp_mult", c.c1FlatDmgRatioQ, "hp", hp)
 		c.Core.QueueAttack(
 			ai,
 			combat.NewBoxHitOnTarget(c.Core.Combat.Player(), info.Point{Y: -2.8}, 5, 7.8),
@@ -117,8 +119,10 @@ func (c *char) burstKickFunc(src int) func() {
 			Element:    attributes.Pyro,
 			Durability: 25,
 			Mult:       burstKickAtk[c.TalentLvlBurst()],
-			FlatDmg:    (c.c1FlatDmgRatioQ + burstKickHP[c.TalentLvlBurst()]) * c.MaxHP(),
 		}
+		hp := c.MaxHP()
+		ai.FlatDmg = c.FlatDmgPart(&ai, "dehya-burst-kick", (c.c1FlatDmgRatioQ+burstKickHP[c.TalentLvlBurst()])*hp,
+			"hp_mult", burstKickHP[c.TalentLvlBurst()], "c1_hp_mult", c.c1FlatDmgRatioQ, "hp", hp)
 		c.Core.QueueAttack(
 			ai,
 			combat.NewCircleHitOnTarget(c.Core.Combat.Player(), info.Point{Y: 1}, 6.5),

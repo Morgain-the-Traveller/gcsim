@@ -125,8 +125,8 @@ func (c *char) skillB() (action.Info, error) {
 				Element:          attributes.Electro,
 				Mult:             2.0,
 				IgnoreDefPercent: 1,
-				FlatDmg:          c.a4BoltSSC(),
 			}
+			aiExtra.FlatDmg = c.a4BoltSSC(&aiExtra)
 		} else {
 			aiExtra = info.AttackInfo{
 				ActorIndex: c.Index(),
@@ -138,8 +138,8 @@ func (c *char) skillB() (action.Info, error) {
 				Element:    attributes.Electro,
 				Durability: 25,
 				Mult:       1.0,
-				FlatDmg:    c.a4Bolt(),
 			}
+			aiExtra.FlatDmg = c.a4Bolt(&aiExtra)
 		}
 
 		// 3 instances

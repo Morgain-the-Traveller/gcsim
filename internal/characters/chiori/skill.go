@@ -126,8 +126,8 @@ func (c *char) handleSkill(hold int) {
 		}
 
 		snap := c.Snapshot(&ai)
-		ai.FlatDmg = snap.Stats.TotalDEF()
-		ai.FlatDmg *= thrustDefScaling[c.TalentLvlSkill()]
+		def := snap.Stats.TotalDEF()
+		ai.FlatDmg = c.FlatDmgPart(&ai, "chiori-thrust", def*thrustDefScaling[c.TalentLvlSkill()], "def", def, "def_mult", thrustDefScaling[c.TalentLvlSkill()])
 
 		c.Core.QueueAttackWithSnap(ai, snap, combat.NewBoxHitOnTarget(c.Core.Combat.Player(), nil, 5.5, 3.5), 0)
 	}, skillHitmarks[hold])
@@ -205,8 +205,8 @@ func (c *char) skillDollAttack(src int, abil string, pos info.Point) func() {
 			}
 
 			snap := c.Snapshot(&ai)
-			ai.FlatDmg = snap.Stats.TotalDEF()
-			ai.FlatDmg *= turretDefScaling[c.TalentLvlSkill()]
+			def := snap.Stats.TotalDEF()
+			ai.FlatDmg = c.FlatDmgPart(&ai, "chiori-turret", def*turretDefScaling[c.TalentLvlSkill()], "def", def, "def_mult", turretDefScaling[c.TalentLvlSkill()])
 
 			// if the player has an attack target it will always choose this enemy
 			// so just need to make sure that it is within the search AoE

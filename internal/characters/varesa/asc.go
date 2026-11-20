@@ -31,7 +31,7 @@ func (c *char) a1() {
 	c.AddStatus(a1Status, 5*60, true)
 }
 
-func (c *char) a1PlungeBonus() float64 {
+func (c *char) a1PlungeBonus(ai *info.AttackInfo) float64 {
 	if c.Base.Ascension < 1 {
 		return 0.0
 	}
@@ -42,7 +42,7 @@ func (c *char) a1PlungeBonus() float64 {
 	if c.Base.Cons >= 1 || c.nightsoulState.HasBlessing() {
 		mult = 1.8
 	}
-	return mult * c.a1Atk
+	return c.FlatDmgPart(ai, "varesa-a1", mult*c.a1Atk, "atk_mult", mult, "a1_atk", c.a1Atk)
 }
 
 func (c *char) a1Cancel(a info.AttackCB) {

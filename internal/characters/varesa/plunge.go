@@ -168,7 +168,6 @@ func (c *char) highPlungeCA(p map[string]int) action.Info {
 		Element:        attributes.Electro,
 		Durability:     25,
 		Mult:           highPlunge[c.TalentLvlAttack()],
-		FlatDmg:        c.a1PlungeBonus() + c.c4FlatBonus(),
 		HitlagFactor:   0.1,
 	}
 
@@ -188,6 +187,7 @@ func (c *char) highPlungeCA(p map[string]int) action.Info {
 	} else {
 		c.QueueCharTask(c.generatePlungeNightsoul, hitmark)
 	}
+	ai.FlatDmg = c.a1PlungeBonus(&ai) + c.c4FlatBonus(&ai)
 	c.getApexDrive()
 
 	c.Core.QueueAttack(
@@ -230,7 +230,6 @@ func (c *char) highPlungeXY(p map[string]int) action.Info {
 		Element:        attributes.Electro,
 		Durability:     25,
 		Mult:           highPlunge[c.TalentLvlAttack()],
-		FlatDmg:        c.a1PlungeBonus() + c.c4FlatBonus(),
 		HitlagFactor:   0.1,
 	}
 
@@ -250,6 +249,7 @@ func (c *char) highPlungeXY(p map[string]int) action.Info {
 	} else {
 		c.QueueCharTask(c.generatePlungeNightsoul, hitmark)
 	}
+	ai.FlatDmg = c.a1PlungeBonus(&ai) + c.c4FlatBonus(&ai)
 	c.getApexDrive()
 
 	c.Core.QueueAttack(
@@ -292,7 +292,6 @@ func (c *char) lowPlungeXY(p map[string]int) action.Info {
 		Element:        attributes.Electro,
 		Durability:     25,
 		Mult:           lowPlunge[c.TalentLvlAttack()],
-		FlatDmg:        c.a1PlungeBonus() + c.c4FlatBonus(),
 		HitlagFactor:   0.1,
 	}
 
@@ -312,6 +311,7 @@ func (c *char) lowPlungeXY(p map[string]int) action.Info {
 	} else {
 		c.QueueCharTask(c.generatePlungeNightsoul, hitmark)
 	}
+	ai.FlatDmg = c.a1PlungeBonus(&ai) + c.c4FlatBonus(&ai)
 	c.getApexDrive()
 
 	c.Core.QueueAttack(

@@ -2,6 +2,7 @@ package thoma
 
 import (
 	"github.com/genshinsim/gcsim/pkg/core/event"
+	"github.com/genshinsim/gcsim/pkg/core/info"
 )
 
 // When your current active character obtains or refreshes a Blazing Barrier,
@@ -27,9 +28,10 @@ func (c *char) a1() {
 }
 
 // DMG dealt by Crimson Ooyoroi's Fiery Collapse is increased by 2.2% of Thoma's Max HP.
-func (c *char) a4() float64 {
+func (c *char) a4(ai *info.AttackInfo) float64 {
 	if c.Base.Ascension < 4 {
 		return 0
 	}
-	return 0.022 * c.MaxHP()
+	hp := c.MaxHP()
+	return c.FlatDmgPart(ai, "thoma-a4", 0.022*hp, "hp_mult", 0.022, "hp", hp)
 }

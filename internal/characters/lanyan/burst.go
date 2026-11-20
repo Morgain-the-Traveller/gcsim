@@ -36,7 +36,8 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		Mult:       burst[c.TalentLvlBurst()],
 	}
 	if c.Base.Ascension >= 4 {
-		ai.FlatDmg = c.Stat(attributes.EM) * 7.74
+		em := c.Stat(attributes.EM)
+		ai.FlatDmg = c.FlatDmgPart(&ai, "lanyan-a4", em*7.74, "em", em, "em_mult", 7.74)
 	}
 
 	ap := combat.NewCircleHitOnTarget(

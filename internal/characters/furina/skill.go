@@ -106,6 +106,7 @@ func (c *char) skillPneuma(_ map[string]int) (action.Info, error) {
 }
 
 func (c *char) skillOusia(_ map[string]int) (action.Info, error) {
+	hp := c.MaxHP()
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       "Salon Solitaire: Ousia Bubble",
@@ -115,8 +116,9 @@ func (c *char) skillOusia(_ map[string]int) (action.Info, error) {
 		StrikeType: attacks.StrikeTypeDefault,
 		Element:    attributes.Hydro,
 		Durability: 25,
-		FlatDmg:    skillOusiaBubble[c.TalentLvlSkill()] * c.MaxHP(),
+		FlatDmg:    skillOusiaBubble[c.TalentLvlSkill()] * hp,
 	}
+	c.FlatDmgPart(&ai, "furina-ousia-bubble", ai.FlatDmg, "hp_mult", skillOusiaBubble[c.TalentLvlSkill()], "hp", hp)
 
 	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 5), ousiaBubbleHitmark, ousiaBubbleHitmark)
 
@@ -197,6 +199,7 @@ func (c *char) surintendanteChevalmarin(src, tick int) func() {
 		alliesWithDrainedHPCounter := c.consumeAlliesHealth(0.016)
 		damageMultiplier := 1 + 0.1*float64(alliesWithDrainedHPCounter)
 
+		hp := c.MaxHP()
 		ai := info.AttackInfo{
 			ActorIndex: c.Index(),
 			Abil:       fmt.Sprintf("%v: Surintendante Chevalmarin", salonMemberKey),
@@ -206,8 +209,10 @@ func (c *char) surintendanteChevalmarin(src, tick int) func() {
 			StrikeType: attacks.StrikeTypeDefault,
 			Element:    attributes.Hydro,
 			Durability: 25,
-			FlatDmg:    skillChevalmarin[c.TalentLvlSkill()] * c.MaxHP() * damageMultiplier,
+			FlatDmg:    skillChevalmarin[c.TalentLvlSkill()] * hp * damageMultiplier,
 		}
+		c.FlatDmgPart(&ai, "furina-salon-member", ai.FlatDmg, "hp_mult", skillChevalmarin[c.TalentLvlSkill()], "hp", hp,
+			"members_above_50pct_hp", alliesWithDrainedHPCounter, "dmg_mult", damageMultiplier)
 		ap := combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, chevalmarinAoE)
 		c.queueSalonAttack(src, ai, ap, chevalmarinTravel)
 		interval := c.calcSalonTick(tick+1, chevalmarinInitialTick, chevalmarinIntervalMean) - (c.Core.F - src)
@@ -232,6 +237,7 @@ func (c *char) gentilhommeUsher(src, tick int) func() {
 		alliesWithDrainedHPCounter := c.consumeAlliesHealth(0.024)
 		damageMultiplier := 1 + 0.1*float64(alliesWithDrainedHPCounter)
 
+		hp := c.MaxHP()
 		ai := info.AttackInfo{
 			ActorIndex: c.Index(),
 			Abil:       fmt.Sprintf("%v: Gentilhomme Usher", salonMemberKey),
@@ -241,8 +247,10 @@ func (c *char) gentilhommeUsher(src, tick int) func() {
 			StrikeType: attacks.StrikeTypeDefault,
 			Element:    attributes.Hydro,
 			Durability: 25,
-			FlatDmg:    skillUsher[c.TalentLvlSkill()] * c.MaxHP() * damageMultiplier,
+			FlatDmg:    skillUsher[c.TalentLvlSkill()] * hp * damageMultiplier,
 		}
+		c.FlatDmgPart(&ai, "furina-salon-member", ai.FlatDmg, "hp_mult", skillUsher[c.TalentLvlSkill()], "hp", hp,
+			"members_above_50pct_hp", alliesWithDrainedHPCounter, "dmg_mult", damageMultiplier)
 
 		ap := combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, usherAoE)
 		c.queueSalonAttack(src, ai, ap, usherTravel)
@@ -268,6 +276,7 @@ func (c *char) mademoiselleCrabaletta(src, tick int) func() {
 		alliesWithDrainedHPCounter := c.consumeAlliesHealth(0.036)
 		damageMultiplier := 1 + 0.1*float64(alliesWithDrainedHPCounter)
 
+		hp := c.MaxHP()
 		ai := info.AttackInfo{
 			ActorIndex: c.Index(),
 			Abil:       fmt.Sprintf("%v: Mademoiselle Crabaletta", salonMemberKey),
@@ -277,8 +286,10 @@ func (c *char) mademoiselleCrabaletta(src, tick int) func() {
 			StrikeType: attacks.StrikeTypeDefault,
 			Element:    attributes.Hydro,
 			Durability: 25,
-			FlatDmg:    skillCrabaletta[c.TalentLvlSkill()] * c.MaxHP() * damageMultiplier,
+			FlatDmg:    skillCrabaletta[c.TalentLvlSkill()] * hp * damageMultiplier,
 		}
+		c.FlatDmgPart(&ai, "furina-salon-member", ai.FlatDmg, "hp_mult", skillCrabaletta[c.TalentLvlSkill()], "hp", hp,
+			"members_above_50pct_hp", alliesWithDrainedHPCounter, "dmg_mult", damageMultiplier)
 
 		ap := combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, crabalettaAoE)
 

@@ -1,6 +1,7 @@
 package layla
 
 import (
+	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/shield"
 )
 
@@ -22,9 +23,10 @@ func (c *char) a1() {
 }
 
 // The DMG dealt by the Shooting Stars fired by Nights of Formal Focus is increased by 1.5% of Layla's Max HP.
-func (c *char) a4() float64 {
+func (c *char) a4(ai *info.AttackInfo) float64 {
 	if c.Base.Ascension < 4 {
 		return 0
 	}
-	return 0.015 * c.MaxHP()
+	hp := c.MaxHP()
+	return c.FlatDmgPart(ai, "layla-a4", 0.015*hp, "hp_mult", 0.015, "hp", hp)
 }

@@ -70,7 +70,7 @@ func (c *char) arkheCB(a info.AttackCB) {
 		// https://www.youtube.com/watch?v=sbKIEzelynE
 		// Furina's 18% Max HP boost applies to her Arkhe attacks
 		if c.Base.Cons >= 6 && c.StatusIsActive(c6Key) {
-			ai.FlatDmg = c.c6BonusDMGNoExtra()
+			ai.FlatDmg = c.c6BonusDMGNoExtra(&ai)
 		}
 
 		ap := combat.NewBoxHitOnTarget(
@@ -110,7 +110,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 				c6Index = 1
 				ai.Element = attributes.Hydro
 				ai.IgnoreInfusion = true
-				ai.FlatDmg = c.c6BonusDMG()
+				ai.FlatDmg = c.c6BonusDMG(&ai)
 				c6cb = c.c6cb
 			}
 			switch c.NormalCounter {

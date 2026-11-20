@@ -176,8 +176,10 @@ func (c *char) absorbCheckTask(src, robot int) func() {
 			StrikeType: attacks.StrikeTypeDefault,
 			Element:    ele,
 			Durability: 25,
-			FlatDmg:    burstSkill[c.TalentLvlBurst()] * c.TotalAtk() * c.a1DmgMult,
 		}
+		atk := c.TotalAtk()
+		ai.FlatDmg = c.FlatDmgPart(&ai, "jahoda-burst-robot", burstSkill[c.TalentLvlBurst()]*atk*c.a1DmgMult,
+			"atk_mult", burstSkill[c.TalentLvlBurst()], "atk", atk, "a1_mult", c.a1DmgMult)
 
 		switch ele {
 		case attributes.Pyro:

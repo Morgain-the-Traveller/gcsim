@@ -45,8 +45,9 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		if atk.Info.AttackTag != attacks.AttackTagNormal && atk.Info.AttackTag != attacks.AttackTagExtra {
 			return
 		}
-		baseDmgAdd := char.TotalDef(false) * nacaBoost
-		atk.Info.FlatDmg += baseDmgAdd
+		def := char.TotalDef(false)
+		baseDmgAdd := def * nacaBoost
+		atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "redhorn", baseDmgAdd, "def", def, "def_mult", nacaBoost)
 		c.Log.NewEvent("Redhorn proc dmg add", glog.LogPreDamageMod, char.Index()).
 			Write("base_added_dmg", baseDmgAdd)
 	}, fmt.Sprintf("redhorn-%v", char.Base.Key.String()))

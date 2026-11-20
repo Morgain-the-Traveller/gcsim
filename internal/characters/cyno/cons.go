@@ -326,9 +326,9 @@ func (c *char) makeC6CB() info.AttackCBFunc {
 				StrikeType:       attacks.StrikeTypeSlash,
 				Element:          attributes.Electro,
 				Mult:             2.0,
-				FlatDmg:          c.a4BoltSSC(),
 				IgnoreDefPercent: 1,
 			}
+			ai.FlatDmg = c.a4BoltSSC(&ai)
 		} else {
 			// technically should use ICDGroupCynoC6, but it's just reskinned standard ICD
 			ai = info.AttackInfo{
@@ -342,8 +342,8 @@ func (c *char) makeC6CB() info.AttackCBFunc {
 				Durability:   25,
 				IsDeployable: true,
 				Mult:         1.0,
-				FlatDmg:      c.a4Bolt(),
 			}
+			ai.FlatDmg = c.a4Bolt(&ai)
 		}
 
 		c.Core.QueueAttack(

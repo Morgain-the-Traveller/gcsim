@@ -31,6 +31,7 @@ func init() {
 
 func (c *char) Burst(p map[string]int) (action.Info, error) {
 	c.waveCount = 0
+	hp := c.MaxHP()
 	ai := info.AttackInfo{
 		ActorIndex:         c.Index(),
 		Abil:               "Sacred Rite: Wagtail's Tide (Initial)",
@@ -40,10 +41,11 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		StrikeType:         attacks.StrikeTypeDefault,
 		Element:            attributes.Hydro,
 		Durability:         25,
-		FlatDmg:            burstDmg[c.TalentLvlBurst()] * c.MaxHP(),
+		FlatDmg:            burstDmg[c.TalentLvlBurst()] * hp,
 		HitlagFactor:       0.01,
 		CanBeDefenseHalted: true,
 	}
+	c.FlatDmgPart(&ai, "candace-burst", ai.FlatDmg, "hp_mult", burstDmg[c.TalentLvlBurst()], "hp", hp)
 	c.Core.QueueAttack(
 		ai,
 		combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 3.5),
@@ -111,6 +113,7 @@ func (c *char) burstSwap() {
 		if c.waveCount > 2 {
 			return
 		}
+		hp := c.MaxHP()
 		ai := info.AttackInfo{
 			ActorIndex:         c.Index(),
 			Abil:               "Sacred Rite: Wagtail's Tide (Wave)",
@@ -120,10 +123,11 @@ func (c *char) burstSwap() {
 			StrikeType:         attacks.StrikeTypeDefault,
 			Element:            attributes.Hydro,
 			Durability:         25,
-			FlatDmg:            burstWaveDmg[c.TalentLvlBurst()] * c.MaxHP(),
+			FlatDmg:            burstWaveDmg[c.TalentLvlBurst()] * hp,
 			HitlagFactor:       0.01,
 			CanBeDefenseHalted: true,
 		}
+		c.FlatDmgPart(&ai, "candace-burst-wave", ai.FlatDmg, "hp_mult", burstWaveDmg[c.TalentLvlBurst()], "hp", hp)
 		c.Core.QueueAttack(
 			ai,
 			combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 3.5),

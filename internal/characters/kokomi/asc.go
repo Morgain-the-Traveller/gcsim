@@ -52,7 +52,9 @@ func (c *char) a4() {
 			return
 		}
 
-		a4Bonus := c.Stat(attributes.Heal) * 0.15 * c.MaxHP()
-		atk.Info.FlatDmg += a4Bonus
+		heal := c.Stat(attributes.Heal)
+		hp := c.MaxHP()
+		a4Bonus := heal * 0.15 * hp
+		atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "kokomi-a4", a4Bonus, "healing_bonus", heal, "heal_mult", 0.15, "hp", hp)
 	}, "kokomi-a4")
 }

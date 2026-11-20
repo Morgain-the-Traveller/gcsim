@@ -96,7 +96,7 @@ func (c *char) lowPlungeXY(p map[string]int) action.Info {
 	if c.Base.Cons >= 6 && c.StatusIsActive(c6Key) {
 		ai.Element = attributes.Hydro
 		ai.IgnoreInfusion = true
-		ai.FlatDmg = c.c6BonusDMG()
+		ai.FlatDmg = c.c6BonusDMG(&ai)
 		c6cb = c.c6cb
 	}
 
@@ -157,7 +157,7 @@ func (c *char) highPlungeXY(p map[string]int) action.Info {
 	if c.Base.Cons >= 6 && c.StatusIsActive(c6Key) {
 		ai.Element = attributes.Hydro
 		ai.IgnoreInfusion = true
-		ai.FlatDmg = c.c6BonusDMG()
+		ai.FlatDmg = c.c6BonusDMG(&ai)
 		c6cb = c.c6cb
 	}
 
@@ -196,7 +196,7 @@ func (c *char) plungeCollision(delay int) {
 	if c.Base.Cons >= 6 && c.StatusIsActive(c6Key) {
 		ai.Element = attributes.Hydro
 		ai.IgnoreInfusion = true
-		ai.FlatDmg = c.c6BonusDMGNoExtra()
+		ai.FlatDmg = c.c6BonusDMGNoExtra(&ai)
 	}
 
 	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), info.Point{Y: 1}, 1), delay, delay)

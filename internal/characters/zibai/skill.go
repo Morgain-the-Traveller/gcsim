@@ -158,7 +158,7 @@ func (c *char) skillSkill() (action.Info, error) {
 				ai.AttackTag = attacks.AttackTagDirectLunarCrystallize
 				ai.Durability = 0
 				ai.IgnoreDefPercent = 1
-				ai.FlatDmg += c.a1StrideBonusDmg()
+				ai.FlatDmg += c.a1StrideBonusDmg(&ai)
 				ai.PoiseDMG = 50
 			}
 

@@ -43,6 +43,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		windup = 55
 	}
 
+	hp := c.MaxHP()
 	ai := info.AttackInfo{
 		ActorIndex:         c.Index(),
 		Abil:               "Sacred Rite: Heron's Sanctum",
@@ -52,7 +53,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		StrikeType:         attacks.StrikeTypeBlunt,
 		Element:            attributes.Hydro,
 		Durability:         25,
-		FlatDmg:            skillDmg[chargeLevel][c.TalentLvlSkill()] * c.MaxHP(),
+		FlatDmg:            skillDmg[chargeLevel][c.TalentLvlSkill()] * hp,
 		HitlagFactor:       0.01,
 		HitlagHaltFrames:   0.05 * 60,
 		CanBeDefenseHalted: true,
@@ -81,6 +82,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		)
 		particleCount = 3
 	}
+	c.FlatDmgPart(&ai, "candace-skill", ai.FlatDmg, "hp_mult", skillDmg[chargeLevel][c.TalentLvlSkill()], "hp", hp)
 
 	c.Core.QueueAttack(
 		ai,

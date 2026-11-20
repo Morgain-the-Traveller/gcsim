@@ -100,7 +100,8 @@ func (c *char) wolfBurst(normalCounter int) func(info.AttackCB) {
 		}
 
 		if c.IsHexerei {
-			ai.FlatDmg += 0.7 * c.TotalAtk()
+			atk := c.TotalAtk()
+			ai.FlatDmg += c.FlatDmgPart(&ai, "razor-hexerei", 0.7*atk, "atk", atk, "atk_mult", 0.7)
 		}
 
 		ap := combat.NewCircleHitOnTarget(

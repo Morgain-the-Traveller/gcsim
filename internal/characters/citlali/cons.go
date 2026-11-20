@@ -51,7 +51,7 @@ func (c *char) c1() {
 					Write("addition", amt).
 					Write("Stellar Blades left", c.numStellarBlades)
 			}
-			atk.Info.FlatDmg += amt
+			atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "citlali-c1", amt, "em", em, "em_mult", 2)
 			c.numStellarBlades--
 		}
 	}, "citlali-c1-on-dmg")

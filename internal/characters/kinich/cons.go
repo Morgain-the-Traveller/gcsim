@@ -90,6 +90,7 @@ func (c *char) c6(ai info.AttackInfo, s *info.Snapshot, radius float64, target i
 	}
 	ai.Abil = c6Abil
 	ai.Mult = 7
+	c.FlatDmgPart(&ai, "kinich-a4", ai.FlatDmg, "atk_mult_per_stack", 3.2, "stacks", c.a4LogStacks, "atk", c.a4LogAtk)
 	var next info.Target = c.Core.Combat.RandomEnemyWithinArea(combat.NewCircleHitOnTarget(target, nil, radius), func(t info.Enemy) bool {
 		return target.Key() != t.Key()
 	})

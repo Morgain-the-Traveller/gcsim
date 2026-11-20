@@ -95,6 +95,7 @@ func (c *char) chargeAttackJudgement(p map[string]int, windup int) (action.Info,
 		orbs := c.legalEvalFindDroplets()
 		chargeLegalEvalLeft -= dropletLegalEvalReduction[orbs]
 
+		hp := c.MaxHP()
 		c.chargeAi = info.AttackInfo{
 			ActorIndex: c.Index(),
 			Abil:       chargeJudgementName,
@@ -104,8 +105,9 @@ func (c *char) chargeAttackJudgement(p map[string]int, windup int) (action.Info,
 			StrikeType: attacks.StrikeTypePierce,
 			Element:    attributes.Hydro,
 			Durability: 25,
-			FlatDmg:    chargeJudgement[c.TalentLvlAttack()] * c.MaxHP(),
+			FlatDmg:    chargeJudgement[c.TalentLvlAttack()] * hp,
 		}
+		c.FlatDmgPart(&c.chargeAi, "neuvillette-charge-judgment", c.chargeAi.FlatDmg, "hp_mult", chargeJudgement[c.TalentLvlAttack()], "hp", hp)
 
 		c.chargeJudgeStartF = c.Core.F + chargeLegalEvalLeft
 		c.chargeJudgeDur = 173
@@ -196,7 +198,10 @@ func (c *char) judgementWave() {
 	// calculated every hit since canqueueafter is after the first tick, so configs can change the primary target/entity positions while the CA happens
 	ap := combat.NewBoxHitOnTarget(c.Core.Combat.Player(), nil, 3.5, 15)
 	if c.Base.Ascension >= 1 {
-		c.chargeAi.FlatDmg = chargeJudgement[c.TalentLvlAttack()] * c.MaxHP() * a1Multipliers[c.countA1()]
+		hp := c.MaxHP()
+		n := c.countA1()
+		c.chargeAi.FlatDmg = c.FlatDmgPart(&c.chargeAi, "neuvillette-charge-judgment", chargeJudgement[c.TalentLvlAttack()]*hp*a1Multipliers[n],
+			"hp_mult", chargeJudgement[c.TalentLvlAttack()], "hp", hp, "a1_stacks", n, "a1_mult", a1Multipliers[n])
 	}
 	if c.Base.Cons >= 6 {
 		c.Core.QueueAttack(c.chargeAi, ap, 0, 0, c.c6cb)

@@ -67,7 +67,8 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 				ai.AttackTag = attacks.AttackTagExtra
 				ai.ICDTag = attacks.ICDTagElementalBurst
 				ai.Element = attributes.Electro
-				ai.FlatDmg = burstEM[c.TalentLvlBurst()] * c.Stat(attributes.EM)
+				em := c.Stat(attributes.EM)
+				ai.FlatDmg = c.FlatDmgPart(&ai, "sethos-burst", burstEM[c.TalentLvlBurst()]*em, "em_mult", burstEM[c.TalentLvlBurst()], "em", em)
 
 				deltaPos := c.Core.Combat.Player().Pos().Sub(c.Core.Combat.PrimaryTarget().Pos())
 				dist := deltaPos.Magnitude()

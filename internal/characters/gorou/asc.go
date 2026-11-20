@@ -2,6 +2,7 @@ package gorou
 
 import (
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
+	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/core/player/character"
 	"github.com/genshinsim/gcsim/pkg/modifier"
 )
@@ -25,19 +26,21 @@ func (c *char) a1() {
 // Gorou receives the following DMG Bonuses to his attacks based on his DEF:
 //
 // - Inuzaka All-Round Defense: Skill DMG increased by 156% of DEF
-func (c *char) a4Skill() float64 {
+func (c *char) a4Skill(ai *info.AttackInfo) float64 {
 	if c.Base.Ascension < 4 {
 		return 0
 	}
-	return c.TotalDef(false) * 1.56
+	def := c.TotalDef(false)
+	return c.FlatDmgPart(ai, "gorou-a4", def*1.56, "def", def, "def_mult", 1.56)
 }
 
 // Gorou receives the following DMG Bonuses to his attacks based on his DEF:
 //
 // - Juuga: Forward Unto Victory: Skill DMG and Crystal Collapse DMG increased by 15.6% of DEF
-func (c *char) a4Burst() float64 {
+func (c *char) a4Burst(ai *info.AttackInfo) float64 {
 	if c.Base.Ascension < 4 {
 		return 0
 	}
-	return c.TotalDef(false) * 0.156
+	def := c.TotalDef(false)
+	return c.FlatDmgPart(ai, "gorou-a4", def*0.156, "def", def, "def_mult", 0.156)
 }

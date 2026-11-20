@@ -47,7 +47,8 @@ func (c *char) revelationInit() {
 			c.DeleteStatus(dreamDrifterBuffKey)
 		}, 0.25*60)
 
-		atk.Info.FlatDmg += c.Stat(attributes.EM) * 10
+		em := c.Stat(attributes.EM)
+		atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "mizuki-stellar", em*10, "em", em, "em_mult", 10)
 
 		if !c.isRadianceSSw() {
 			return

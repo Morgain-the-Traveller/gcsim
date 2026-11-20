@@ -93,6 +93,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		return c.Pirouette(p, NilouSkillTypeSteps), nil
 	}
 
+	hp := c.MaxHP()
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       "Dance of Haftkarsvar",
@@ -102,8 +103,9 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 		StrikeType: attacks.StrikeTypeDefault,
 		Element:    attributes.Hydro,
 		Durability: 25,
-		FlatDmg:    skill[c.TalentLvlSkill()] * c.MaxHP(),
+		FlatDmg:    skill[c.TalentLvlSkill()] * hp,
 	}
+	c.FlatDmgPart(&ai, "nilou-skill", ai.FlatDmg, "hp_mult", skill[c.TalentLvlSkill()], "hp", hp)
 	c.Core.QueueAttack(
 		ai,
 		combat.NewCircleHitOnTarget(
@@ -202,6 +204,7 @@ func (c *char) SwordDance(p map[string]int) action.Info {
 	s := c.Tag(skillStep)
 	travel := 0
 
+	hp := c.MaxHP()
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       fmt.Sprintf("Sword Dance %v", s),
@@ -211,7 +214,7 @@ func (c *char) SwordDance(p map[string]int) action.Info {
 		StrikeType: attacks.StrikeTypeSlash,
 		Element:    attributes.Hydro,
 		Durability: 25,
-		FlatDmg:    swordDance[s][c.TalentLvlSkill()] * c.MaxHP(),
+		FlatDmg:    swordDance[s][c.TalentLvlSkill()] * hp,
 	}
 	centerTarget := c.Core.Combat.Player()
 	if s == 2 {
@@ -223,6 +226,7 @@ func (c *char) SwordDance(p map[string]int) action.Info {
 			travel = t
 		}
 	}
+	c.FlatDmgPart(&ai, "nilou-sword-dance", ai.FlatDmg, "hp_mult", swordDance[s][c.TalentLvlSkill()], "hp", hp)
 	ap := combat.NewCircleHit(
 		c.Core.Combat.Player(),
 		centerTarget,
@@ -261,6 +265,7 @@ func (c *char) SwordDance(p map[string]int) action.Info {
 func (c *char) WhirlingSteps(p map[string]int) action.Info {
 	s := c.Tag(skillStep)
 
+	hp := c.MaxHP()
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       fmt.Sprintf("Whirling Steps %v", s),
@@ -270,7 +275,7 @@ func (c *char) WhirlingSteps(p map[string]int) action.Info {
 		StrikeType: attacks.StrikeTypeSlash,
 		Element:    attributes.Hydro,
 		Durability: 25,
-		FlatDmg:    whirlingSteps[s][c.TalentLvlSkill()] * c.MaxHP(),
+		FlatDmg:    whirlingSteps[s][c.TalentLvlSkill()] * hp,
 	}
 	ap := combat.NewCircleHitOnTarget(
 		c.Core.Combat.Player(),
@@ -287,6 +292,7 @@ func (c *char) WhirlingSteps(p map[string]int) action.Info {
 		)
 	}
 
+	c.FlatDmgPart(&ai, "nilou-whirling-steps", ai.FlatDmg, "hp_mult", whirlingSteps[s][c.TalentLvlSkill()], "hp", hp)
 	var particleCB func(info.AttackCB)
 	if c.StatusIsActive(pirouetteStatus) {
 		particleCB = c.pirouetteParticleCB

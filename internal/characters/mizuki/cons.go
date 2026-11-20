@@ -54,7 +54,7 @@ func (c *char) c1() {
 			return
 		}
 
-		var additionalDmg float64
+		var additionalDmg, emMult float64
 
 		// Only on swirls. The swirl source does not matter, it can be either mizuki or another anemo char.
 		switch atk.Info.AttackTag {
@@ -62,11 +62,13 @@ func (c *char) c1() {
 			attacks.AttackTagSwirlElectro,
 			attacks.AttackTagSwirlHydro,
 			attacks.AttackTagSwirlPyro:
+			emMult = c1Multiplier
 			additionalDmg = c1Multiplier * c.c1EM
 		case attacks.AttackTagReactionStellarSwirl:
 			if atk.Info.Element != attributes.Anemo {
 				return
 			}
+			emMult = c1StellarMultiplier
 			additionalDmg = c1StellarMultiplier * c.c1EM
 		default:
 			return
@@ -84,6 +86,7 @@ func (c *char) c1() {
 
 		atk.Info.FlatDmg += additionalDmg
 		atk.Info.Abil += " (Mizuki C1)"
+		c.FlatDmgPart(&atk.Info, "mizuki-c1", additionalDmg, "mizuki_em", c.c1EM, "em_mult", emMult)
 
 		// Cancel the effect
 		e.DeleteStatus(c1Key)

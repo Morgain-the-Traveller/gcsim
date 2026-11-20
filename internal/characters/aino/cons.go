@@ -103,8 +103,8 @@ func (c *char) c2Init() {
 			Element:    attributes.Hydro,
 			Durability: 25,
 			Mult:       0.25,
-			FlatDmg:    em + c.a4Dmg(),
 		}
+		ai.FlatDmg = c.FlatDmgPart(&ai, "aino-c2", em, "em", em, "em_mult", 1) + c.a4Dmg(&ai)
 
 		c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(e, nil, 1.5), 0, 10)
 	}, c2Key)

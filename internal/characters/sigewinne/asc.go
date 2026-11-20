@@ -46,7 +46,9 @@ func (c *char) a1() {
 
 		hp := max(c.MaxHP()-baseConvalescenceHP, 0)
 		var amt float64
+		capAmt, mult := flatConvalescenceCap, flatConvalescenceIncrease
 		if c.Base.Cons >= 1 {
+			capAmt, mult = c1FlatConvalescenceCap, c1FlatConvalescenceIncrease
 			amt = min(c1FlatConvalescenceCap, hp*c1FlatConvalescenceIncrease)
 		} else {
 			amt = min(flatConvalescenceCap, hp*flatConvalescenceIncrease)
@@ -60,7 +62,7 @@ func (c *char) a1() {
 				Write("quill_left", c.Tag(convalescenceKey))
 		}
 
-		atk.Info.FlatDmg += amt
+		atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "sigewinne-a1", amt, "sigewinne_hp_above_30000", hp, "hp_mult", mult, "cap", capAmt)
 	}, "sigewinne-convalescence-hook")
 }
 

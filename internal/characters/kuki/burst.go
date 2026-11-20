@@ -21,6 +21,7 @@ func init() {
 }
 
 func (c *char) Burst(p map[string]int) (action.Info, error) {
+	hp := c.MaxHP()
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       "Gyoei Narukami Kariyama Rite",
@@ -31,8 +32,9 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		Element:    attributes.Electro,
 		Durability: 25,
 		Mult:       0,
-		FlatDmg:    c.MaxHP() * burst[c.TalentLvlBurst()],
+		FlatDmg:    hp * burst[c.TalentLvlBurst()],
 	}
+	c.FlatDmgPart(&ai, "kuki-burst", ai.FlatDmg, "hp", hp, "hp_mult", burst[c.TalentLvlBurst()])
 	snap := c.Snapshot(&ai)
 
 	count := 7 // can be 11 at low HP

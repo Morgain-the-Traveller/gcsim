@@ -9,9 +9,11 @@ import (
 
 type char struct {
 	*tmpl.Character
-	skillFlatDmg  float64
-	skillLastUsed int
-	swapEarlyF    int
+	skillFlatDmg float64
+	// the factors of skillFlatDmg, for the log
+	skillFlatDmgMult, skillFlatDmgHP float64
+	skillLastUsed                    int
+	swapEarlyF                       int
 }
 
 func NewChar(s *core.Core, w *character.CharWrapper, _ info.CharacterProfile) error {

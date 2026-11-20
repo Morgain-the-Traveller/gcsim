@@ -52,7 +52,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 		Durability: 25,
 		Mult:       attack[c.NormalCounter][c.TalentLvlAttack()],
 	}
-	ai.FlatDmg = c.burstDmgBonus(ai.AttackTag)
+	ai.FlatDmg = c.burstDmgBonus(&ai)
 
 	radius := 0.7
 	if c.Core.Status.Duration(burstKey) > 0 {

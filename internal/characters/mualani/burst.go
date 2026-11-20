@@ -51,7 +51,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		c.Core.Tasks.Add(func() {
 			// TODO: verify if snapshot is used or if maxhp is recalced here
 			hp := c.MaxHP()
-			ai.FlatDmg = burst[c.TalentLvlBurst()] * hp
+			ai.FlatDmg = c.FlatDmgPart(&ai, "mualani-burst", burst[c.TalentLvlBurst()]*hp, "hp_mult", burst[c.TalentLvlBurst()], "hp", hp)
 			if c.Base.Ascension >= 4 {
 				ai.FlatDmg += c.FlatDmgPart(&ai, "mualani-a4", 0.15*float64(stacks)*hp, "stacks", stacks, "hp_mult_per_stack", 0.15, "hp", hp)
 			}

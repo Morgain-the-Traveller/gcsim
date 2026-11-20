@@ -201,7 +201,8 @@ func (c *char) quillDamageMod() {
 		}
 
 		if char.Tags[quillKey] > 0 {
-			amt := skillpp[c.TalentLvlSkill()] * c.TotalAtk()
+			shenheAtk := c.TotalAtk()
+			amt := skillpp[c.TalentLvlSkill()] * shenheAtk
 			if consumeStack { // c6
 				char.Tags[quillKey]--
 			}
@@ -214,7 +215,7 @@ func (c *char) quillDamageMod() {
 					Write("quill_left", char.Tags[quillKey])
 			}
 
-			atk.Info.FlatDmg += amt
+			atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "shenhe-quill", amt, "atk_mult", skillpp[c.TalentLvlSkill()], "shenhe_atk", shenheAtk)
 			if c.Base.Cons >= 4 {
 				atk.Callbacks = append(atk.Callbacks, c.c4CB)
 			}

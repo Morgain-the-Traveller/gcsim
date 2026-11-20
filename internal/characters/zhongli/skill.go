@@ -71,8 +71,8 @@ func (c *char) skillHold(createStele bool) action.Info {
 		Element:    attributes.Geo,
 		Durability: 25,
 		Mult:       skillHold[c.TalentLvlSkill()],
-		FlatDmg:    c.a4Skill(),
 	}
+	ai.FlatDmg = c.a4Skill(&ai)
 	c.Core.QueueAttack(ai, combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 10), 0, skillHoldHitmark)
 
 	// create a stele if less than zhongli's max stele count and desired by player

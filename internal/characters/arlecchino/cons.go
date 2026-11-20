@@ -77,15 +77,18 @@ func (c *char) c4OnAbsorb() {
 	c.AddEnergy("arlecchino-c4", 15)
 }
 
-func (c *char) c6Amount() float64 {
+func (c *char) c6Amount(ai *info.AttackInfo) float64 {
 	if c.Base.Cons < 6 {
 		return 0
 	}
 
-	amt := c.TotalAtk() * 7.0 * c.CurrentHPDebt() / c.MaxHP()
+	atk := c.TotalAtk()
+	debt := c.CurrentHPDebt()
+	hp := c.MaxHP()
+	amt := atk * 7.0 * debt / hp
 	c.Core.Log.NewEvent("Arlecchino C6 dmg add", glog.LogCharacterEvent, c.Index()).
 		Write("amt", amt)
-	return amt
+	return c.FlatDmgPart(ai, "arlecchino-c6", amt, "atk", atk, "atk_mult", 7.0, "bond_of_life", debt, "max_hp", hp)
 }
 
 func (c *char) c6skill() {

@@ -35,7 +35,8 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 	// You get 1 tick immediately, then 1 tick every 2 seconds for a total of 7 ticks
 	c.swapEarlyF = -1
 	c.skillLastUsed = c.Core.F
-	c.skillFlatDmg = c.burstDmgBonus(d.Info.AttackTag)
+	c.skillFlatDmgMult, c.skillFlatDmgHP = c.burstDmgBonusOf(d.Info.AttackTag)
+	c.skillFlatDmg = c.skillFlatDmgMult * c.skillFlatDmgHP
 
 	c.Core.Tasks.Add(func() { c.skillTick(d) }, skillHitmark)
 	c.Core.Tasks.Add(c.skillTickTask(d, c.Core.F), skillHitmark+126)
@@ -92,9 +93,9 @@ func (c *char) skillTick(d *info.AttackEvent) {
 	// check if skill has burst bonus snapshot
 	// snapshot is between 1st and 2nd tick
 	if c.swapEarlyF > c.skillLastUsed && c.swapEarlyF < c.skillLastUsed+100 {
-		d.Info.FlatDmg = c.skillFlatDmg
+		d.Info.FlatDmg = c.FlatDmgPart(&d.Info, "kokomi-burst", c.skillFlatDmg, "hp_mult", c.skillFlatDmgMult, "hp", c.skillFlatDmgHP)
 	} else {
-		d.Info.FlatDmg = c.burstDmgBonus(d.Info.AttackTag)
+		d.Info.FlatDmg = c.burstDmgBonus(&d.Info)
 	}
 
 	// handle damage

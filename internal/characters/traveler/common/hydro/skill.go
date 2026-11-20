@@ -283,7 +283,7 @@ func (c *Traveler) torrentSurge(hitmark, spiritHitmark int) {
 	}
 
 	if c.Base.Ascension >= 4 {
-		ai.FlatDmg += c.a4Bonus
+		ai.FlatDmg += c.FlatDmgPart(&ai, "travelerhydro-a4", c.a4Bonus, "hp_drained_share", c.a4Bonus, "cap", 5000)
 		c.a4Bonus = 0
 	}
 
@@ -316,7 +316,8 @@ func (c *Traveler) skillLosingHP(ai *info.AttackInfo) {
 	if c.CurrentHPRatio() <= 0.5 {
 		return
 	}
-	ai.FlatDmg = dewdropBonus[c.TalentLvlSkill()] * c.MaxHP()
+	hp := c.MaxHP()
+	ai.FlatDmg = c.FlatDmgPart(ai, "travelerhydro-suffusion", dewdropBonus[c.TalentLvlSkill()]*hp, "hp_mult", dewdropBonus[c.TalentLvlSkill()], "hp", hp)
 
 	drainHP := 0.04 * c.CurrentHP()
 	c.Core.Player.Drain(info.DrainInfo{

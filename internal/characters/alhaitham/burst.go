@@ -23,6 +23,7 @@ func init() {
 }
 
 func (c *char) Burst(p map[string]int) (action.Info, error) {
+	em := c.Stat(attributes.EM)
 	ai := info.AttackInfo{
 		Abil:       "Particular Field: Fetters of Phenomena",
 		ActorIndex: c.Index(),
@@ -33,8 +34,9 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		Element:    attributes.Dendro,
 		Durability: 25,
 		Mult:       burstAtk[c.TalentLvlBurst()],
-		FlatDmg:    burstEm[c.TalentLvlSkill()] * c.Stat(attributes.EM),
+		FlatDmg:    burstEm[c.TalentLvlSkill()] * em,
 	}
+	c.FlatDmgPart(&ai, "alhaitham-burst-em", ai.FlatDmg, "em_mult", burstEm[c.TalentLvlSkill()], "em", em)
 
 	// X number of hits depending on mirrors when casted
 	for i := 0; i < 4+2*c.mirrorCount; i++ {

@@ -178,6 +178,6 @@ func (c *char) c6NAIncrease(ai *info.AttackInfo, snap *info.Snapshot) {
 	if c.Base.Cons < 6 {
 		return
 	}
-	ai.FlatDmg = snap.Stats.TotalDEF()
-	ai.FlatDmg *= 2.35
+	def := snap.Stats.TotalDEF()
+	ai.FlatDmg = c.FlatDmgPart(ai, "chiori-c6", def*2.35, "def", def, "def_mult", 2.35)
 }

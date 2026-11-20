@@ -57,6 +57,7 @@ func (c *char) c6() {
 			return
 		}
 		c.AddStatus(c6ICDKey, 138, true)
+		hp := c.MaxHP()
 		ai := info.AttackInfo{
 			ActorIndex:         c.Index(),
 			Abil:               "The Overflow (C6)",
@@ -66,9 +67,10 @@ func (c *char) c6() {
 			StrikeType:         attacks.StrikeTypeDefault,
 			Element:            attributes.Hydro,
 			Durability:         25,
-			FlatDmg:            0.15 * c.MaxHP(),
+			FlatDmg:            0.15 * hp,
 			CanBeDefenseHalted: true,
 		}
+		c.FlatDmgPart(&ai, "candace-c6", ai.FlatDmg, "hp_mult", 0.15, "hp", hp)
 		c.Core.QueueAttack(
 			ai,
 			combat.NewCircleHitOnTarget(c.Core.Combat.Player(), nil, 3.5),

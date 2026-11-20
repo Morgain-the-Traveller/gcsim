@@ -54,7 +54,9 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 			Durability: 25,
 		}
 		snap := c.Snapshot(&ai)
-		ai.FlatDmg = skillTapEM[c.TalentLvlSkill()]*snap.Stats[attributes.EM] + skillTapDef[c.TalentLvlSkill()]*snap.Stats.TotalDEF()
+		em, def := snap.Stats[attributes.EM], snap.Stats.TotalDEF()
+		ai.FlatDmg = c.FlatDmgPart(&ai, "illuga-skill-em", skillTapEM[c.TalentLvlSkill()]*em, "em_mult", skillTapEM[c.TalentLvlSkill()], "em", em) +
+			c.FlatDmgPart(&ai, "illuga-skill-def", skillTapDef[c.TalentLvlSkill()]*def, "def_mult", skillTapDef[c.TalentLvlSkill()], "def", def)
 
 		ap := combat.NewBoxHitOnTarget(c.Core.Combat.PrimaryTarget(), info.Point{Y: -0.3}, 2, 12) // measured in science lab, miliastra stage
 
@@ -94,7 +96,9 @@ func (c *char) skillHold() (action.Info, error) {
 		}
 		snap := c.Snapshot(&ai)
 
-		ai.FlatDmg = skillHoldEM[c.TalentLvlSkill()]*snap.Stats[attributes.EM] + skillHoldDef[c.TalentLvlSkill()]*snap.Stats.TotalDEF()
+		em, def := snap.Stats[attributes.EM], snap.Stats.TotalDEF()
+		ai.FlatDmg = c.FlatDmgPart(&ai, "illuga-skill-em", skillHoldEM[c.TalentLvlSkill()]*em, "em_mult", skillHoldEM[c.TalentLvlSkill()], "em", em) +
+			c.FlatDmgPart(&ai, "illuga-skill-def", skillHoldDef[c.TalentLvlSkill()]*def, "def_mult", skillHoldDef[c.TalentLvlSkill()], "def", def)
 
 		ap := combat.NewBoxHitOnTarget(c.Core.Combat.PrimaryTarget(), info.Point{Y: -0.3}, 2, 35) // measured in science lab, miliastra stage
 

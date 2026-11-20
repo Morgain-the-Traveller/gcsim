@@ -260,6 +260,7 @@ func (c *char) frostgroveSantuaryTick(src int) func() {
 			Mult:       frostgroveSanctuaryAtk[c.TalentLvlSkill()],
 			FlatDmg:    em * frostgroveSanctuaryEM[c.TalentLvlSkill()],
 		}
+		c.FlatDmgPart(&ai, "lauma-frostgrove-sanctuary", ai.FlatDmg, "em", em, "em_mult", frostgroveSanctuaryEM[c.TalentLvlSkill()])
 
 		c.Core.QueueAttack(
 			ai,

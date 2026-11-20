@@ -34,6 +34,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		travel = tickTravel
 	}
 
+	hp := c.MaxHP()
 	ai := info.AttackInfo{
 		ActorIndex: c.Index(),
 		Abil:       "Starlight Slug",
@@ -43,8 +44,9 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 		StrikeType: attacks.StrikeTypeDefault,
 		Element:    attributes.Cryo,
 		Durability: 25,
-		FlatDmg:    burst[c.TalentLvlBurst()] * c.MaxHP(),
+		FlatDmg:    burst[c.TalentLvlBurst()] * hp,
 	}
+	c.FlatDmgPart(&ai, "layla-burst", ai.FlatDmg, "hp_mult", burst[c.TalentLvlBurst()], "hp", hp)
 
 	c.Core.Status.Add("laylaburst", 12*60+burstStart)
 

@@ -141,6 +141,7 @@ func (c *char) burstWave() {
 	ap := combat.NewBoxHitOnTarget(c.Core.Combat.Player(), nil, 4, 10)
 
 	// TODO: is deployable?
+	hp := c.MaxHP()
 	ai := info.AttackInfo{
 		ActorIndex:   c.Index(),
 		Abil:         "Super Saturated Syringing",
@@ -150,9 +151,10 @@ func (c *char) burstWave() {
 		StrikeType:   attacks.StrikeTypeDefault,
 		Element:      attributes.Hydro,
 		Durability:   25,
-		FlatDmg:      burstDMG[c.TalentLvlAttack()] * c.MaxHP(),
+		FlatDmg:      burstDMG[c.TalentLvlAttack()] * hp,
 		HitlagFactor: 0.01,
 	}
+	c.FlatDmgPart(&ai, "sigewinne-burst", ai.FlatDmg, "hp_mult", burstDMG[c.TalentLvlAttack()], "hp", hp)
 	c.Core.QueueAttack(ai, ap, 0, 0, c.c2CB)
 }
 

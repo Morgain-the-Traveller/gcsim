@@ -67,8 +67,9 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 		if !char.StatusIsActive(buffKey) {
 			return
 		}
-		baseDmgAdd := char.Stat(attributes.EM) * caBoost
-		atk.Info.FlatDmg += baseDmgAdd
+		em := char.Stat(attributes.EM)
+		baseDmgAdd := em * caBoost
+		atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "foliar", baseDmgAdd, "em", em, "em_mult", caBoost)
 		procCount -= 1
 		if procCount <= 0 {
 			char.DeleteStatus(buffKey)

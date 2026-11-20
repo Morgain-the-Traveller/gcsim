@@ -62,8 +62,9 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			return
 		}
 
-		dmgAdded := char.Stat(attributes.ATK) * naDmg
-		atk.Info.FlatDmg += dmgAdded
+		atkStat := char.Stat(attributes.ATK)
+		dmgAdded := atkStat * naDmg
+		atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "sturdybone", dmgAdded, "atk_stat", atkStat, "atk_mult", naDmg)
 
 		char.SetTag(buffKey, char.Tag(buffKey)-1)
 

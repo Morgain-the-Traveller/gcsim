@@ -143,9 +143,9 @@ func (c *char) attackB() (action.Info, error) {
 			HitlagHaltFrames:   attackBHitlagHaltFrame[c.normalBCounter][i],
 			CanBeDefenseHalted: attackBDefHalt[c.normalBCounter][i],
 			Mult:               mult[c.TalentLvlBurst()],
-			FlatDmg:            c.a4NormalAttack(),
 			IgnoreInfusion:     true,
 		}
+		ai.FlatDmg = c.a4NormalAttack(&ai)
 		if c.normalBCounter == 2 {
 			ai.StrikeType = attacks.StrikeTypeBlunt
 			ai.PoiseDMG = 64.0248

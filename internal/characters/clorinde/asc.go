@@ -70,8 +70,9 @@ func (c *char) a1CBGadget(...any) {
 				return nil
 			}
 			totalAtk := atk.Snapshot.Stats.TotalATK()
-			amt = min(totalAtk*c.a1BuffPercent*float64(c.a1stacks.Count()), c.a1Cap)
-			atk.Info.FlatDmg += amt
+			stacks := c.a1stacks.Count()
+			amt = min(totalAtk*c.a1BuffPercent*float64(stacks), c.a1Cap)
+			atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "clorinde-a1", amt, "atk", totalAtk, "atk_mult_per_stack", c.a1BuffPercent, "stacks", stacks, "cap", c.a1Cap)
 			c.Core.Log.NewEvent("a1 adding flat dmg", glog.LogCharacterEvent, c.Index()).
 				Write("amt", amt).
 				Write("c2_applied", c.Base.Cons >= 2)

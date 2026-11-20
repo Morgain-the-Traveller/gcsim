@@ -39,7 +39,7 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 		Durability: 25,
 		Mult:       charge[c.TalentLvlAttack()],
 	}
-	ai.FlatDmg = c.burstDmgBonus(ai.AttackTag)
+	ai.FlatDmg = c.burstDmgBonus(&ai)
 
 	// skip CA windup if we're in NA animation
 	windup := 0

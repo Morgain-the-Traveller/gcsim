@@ -152,9 +152,10 @@ func (c *char) ShadowPierce(p map[string]int) (action.Info, error) {
 			IsDeployable:         true,
 			FlatDmg:              shadowpierceEM[c.TalentLvlAttack()] * em,
 		}
+		c.FlatDmgPart(&ai, "sethos-shadowpiercing-shot", ai.FlatDmg, "em_mult", shadowpierceEM[c.TalentLvlAttack()], "em", em)
 
 		if c.StatusIsActive(a4Key) {
-			ai.FlatDmg += 7 * em
+			ai.FlatDmg += c.FlatDmgPart(&ai, "sethos-a4", 7*em, "em", em, "em_mult", 7)
 			c.Core.Log.NewEvent("Sethos A4 proc dmg add", glog.LogPreDamageMod, c.Index()).
 				Write("em", em).
 				Write("ratio", 7.0).

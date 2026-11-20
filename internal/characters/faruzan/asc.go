@@ -49,13 +49,14 @@ func (c *char) a4() {
 
 		active := c.Core.Player.ByIndex(atk.Info.ActorIndex)
 		if active.StatusIsActive(burstBuffKey) && !c.StatusIsActive(a4ICDKey) {
-			amt := 0.32 * c.Stat(attributes.BaseATK)
+			baseAtk := c.Stat(attributes.BaseATK)
+			amt := 0.32 * baseAtk
 			if c.Core.Flags.LogDebug {
 				c.Core.Log.NewEvent("faruzan a4 proc dmg add", glog.LogPreDamageMod, atk.Info.ActorIndex).
 					Write("before", atk.Info.FlatDmg).
 					Write("addition", amt)
 			}
-			atk.Info.FlatDmg += amt
+			atk.Info.FlatDmg += c.FlatDmgPart(&atk.Info, "faruzan-a4", amt, "faruzan_base_atk", baseAtk, "base_atk_mult", 0.32)
 			c.AddStatus(a4ICDKey, 48, false)
 		}
 	}, "faruzan-a4-hook")
