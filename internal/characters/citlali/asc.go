@@ -63,16 +63,16 @@ func (c *char) a4() {
 	}, "citlali-a4-ns-gain")
 }
 
-func (c *char) a4Dmg(abil string) float64 {
+func (c *char) a4Dmg(ai *info.AttackInfo) float64 {
 	if c.Base.Ascension < 4 {
 		return 0
 	}
 	em := c.Stat(attributes.EM)
-	if abil == iceStormAbil {
-		return 12 * em
+	if ai.Abil == iceStormAbil {
+		return c.FlatDmgPart(ai, "citlali-a4", 12*em, "em", em, "em_mult", 12)
 	}
-	if abil == frostFallAbil {
-		return 0.9 * em
+	if ai.Abil == frostFallAbil {
+		return c.FlatDmgPart(ai, "citlali-a4", 0.9*em, "em", em, "em_mult", 0.9)
 	}
 	return 0
 }

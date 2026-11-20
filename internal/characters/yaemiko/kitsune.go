@@ -123,8 +123,6 @@ func (c *char) kitsuneTick(totem *kitsune) func() {
 			c.Core.Log.NewEvent("sky kitsune tick at level", glog.LogCharacterEvent, c.Index()).
 				Write("sakura level", lvl)
 
-			flatDmg, revCB := c.revelationEnhanceDMG()
-
 			ai := info.AttackInfo{
 				Abil:             "Sesshou Sakura Tick",
 				ActorIndex:       c.Index(),
@@ -135,9 +133,10 @@ func (c *char) kitsuneTick(totem *kitsune) func() {
 				StrikeType:       attacks.StrikeTypeDefault,
 				Element:          attributes.Electro,
 				Durability:       25,
-				FlatDmg:          flatDmg,
 				IgnoreDefPercent: c.c6DefIgnore(),
 			}
+			flatDmg, revCB := c.revelationEnhanceDMG(&ai)
+			ai.FlatDmg = flatDmg
 
 			c.Core.QueueAttack(
 				ai,

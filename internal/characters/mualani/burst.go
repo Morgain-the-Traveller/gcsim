@@ -53,7 +53,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 			hp := c.MaxHP()
 			ai.FlatDmg = burst[c.TalentLvlBurst()] * hp
 			if c.Base.Ascension >= 4 {
-				ai.FlatDmg += 0.15 * float64(stacks) * hp
+				ai.FlatDmg += c.FlatDmgPart(&ai, "mualani-a4", 0.15*float64(stacks)*hp, "stacks", stacks, "hp_mult_per_stack", 0.15, "hp", hp)
 			}
 
 			c.Core.QueueAttackWithSnap(ai, snap, burstArea, 0)

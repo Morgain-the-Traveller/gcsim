@@ -53,8 +53,8 @@ func (c *char) c1Init() {
 				StrikeType: attacks.StrikeTypeDefault,
 				Element:    char.Base.Element,
 				Mult:       6,
-				FlatDmg:    c.hexereiOnProjection(char),
 			}
+			ai.FlatDmg = c.hexereiOnProjection(&ai, char)
 
 			ap := combat.NewCircleHitOnTarget(t, nil, 4.5)
 

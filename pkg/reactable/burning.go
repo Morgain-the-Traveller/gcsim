@@ -87,7 +87,7 @@ func (r *Reactable) calcBurningDmg(a *info.AttackEvent) {
 		IgnoreDefPercent: 1,
 	}
 	char := r.core.Player.ByIndex(a.Info.ActorIndex)
-	em := char.Stat(attributes.EM)
+	em := r.reactionEM(char, atk.Abil)
 	flatdmg, snap := combat.CalcReactionDmg(char.Base.Level, char, atk, em)
 	atk.FlatDmg = 0.25 * flatdmg
 	r.burningAtk = atk

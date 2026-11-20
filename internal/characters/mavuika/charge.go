@@ -415,8 +415,8 @@ func (c *char) BikeChargeAttackFinal(caFrames, skippedWindupFrames int, segmente
 			HitlagFactor:     0.01,
 			HitlagHaltFrames: 0.04 * 60,
 			IgnoreInfusion:   true,
-			FlatDmg:          c.burstBuffCA() + c.c2BikeCA(),
 		}
+		ai.FlatDmg = c.burstBuffCA(&ai) + c.c2BikeCA(&ai)
 
 		radius := 4.0
 		if c.StatusIsActive(burstKey) {
@@ -478,8 +478,8 @@ func (c *char) GetBikeChargeAttackAttackInfo() info.AttackInfo {
 		// HitlagHaltFrames: 0.03 * 60,
 		IsDeployable:   true,
 		IgnoreInfusion: true,
-		FlatDmg:        c.burstBuffCA() + c.c2BikeCA(),
 	}
+	ai.FlatDmg = c.burstBuffCA(&ai) + c.c2BikeCA(&ai)
 	return ai
 }
 

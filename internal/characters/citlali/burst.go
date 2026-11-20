@@ -50,7 +50,6 @@ func (c *char) Burst(_ map[string]int) (action.Info, error) {
 		Element:        attributes.Cryo,
 		Durability:     50,
 		Mult:           iceStorm[c.TalentLvlBurst()],
-		FlatDmg:        c.a4Dmg(iceStormAbil),
 	}
 	aiSpiritVesselSkull := info.AttackInfo{
 		ActorIndex:     c.Index(),
@@ -73,6 +72,7 @@ func (c *char) Burst(_ map[string]int) (action.Info, error) {
 	}, 115)
 
 	// initial hit
+	aiIceStorm.FlatDmg = c.a4Dmg(&aiIceStorm)
 	c.Core.QueueAttack(aiIceStorm, combat.NewCircleHitOnTarget(c.Core.Combat.PrimaryTarget(), nil, 6.5), iceStormHitmark, iceStormHitmark)
 
 	// skull hits

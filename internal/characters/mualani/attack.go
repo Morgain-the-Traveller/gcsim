@@ -159,7 +159,8 @@ func (c *char) sharkBite(p map[string]int) action.Info {
 			mult *= max(1.00-0.14*float64(neighbours), 0.72)
 		}
 
-		ai.FlatDmg = mult * c.MaxHP()
+		hp := c.MaxHP()
+		ai.FlatDmg = c.FlatDmgPart(&ai, "mualani-bite", mult*hp, "hp_mult", mult, "hp", hp)
 		c.Core.QueueAttack(
 			ai,
 			combat.NewSingleTargetHit(primaryEnemy.Key()),

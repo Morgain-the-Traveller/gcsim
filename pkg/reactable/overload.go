@@ -56,7 +56,7 @@ func (r *Reactable) TryOverload(a *info.AttackEvent) bool {
 			IgnoreDefPercent: 1,
 		}
 		char := r.core.Player.ByIndex(a.Info.ActorIndex)
-		em := char.Stat(attributes.EM)
+		em := r.reactionEM(char, atk.Abil)
 		flatdmg, snap := combat.CalcReactionDmg(char.Base.Level, char, atk, em)
 		atk.FlatDmg = 2.75 * flatdmg
 		r.core.QueueAttackWithSnap(atk, snap, combat.NewCircleHitOnTarget(r.self, nil, 3), 1)

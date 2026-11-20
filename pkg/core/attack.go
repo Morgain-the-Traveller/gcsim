@@ -6,7 +6,6 @@ import (
 
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/combat"
-	"github.com/genshinsim/gcsim/pkg/core/event"
 	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 )
@@ -195,7 +194,7 @@ func (c *Core) applySpecialReactionAttackWithSnap(contribMap [info.MaxChars]bool
 		}
 
 		// Emit event so PreDamageMods can be applied to the individual contributions
-		c.Events.Emit(event.OnSpecialReactionContrib, target, &ae)
+		c.emitSpecialReactionContrib(target, &ae)
 
 		em := ae.Snapshot.Stats[attributes.EM]
 		cr := ae.Snapshot.Stats[attributes.CR]

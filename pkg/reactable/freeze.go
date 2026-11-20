@@ -93,7 +93,7 @@ func (r *Reactable) ShatterCheck(a *info.AttackEvent) bool {
 			IgnoreDefPercent: 1,
 		}
 		char := r.core.Player.ByIndex(a.Info.ActorIndex)
-		em := char.Stat(attributes.EM)
+		em := r.reactionEM(char, ai.Abil)
 		flatdmg, snap := combat.CalcReactionDmg(char.Base.Level, char, ai, em)
 		ai.FlatDmg = 3.0 * flatdmg
 		// shatter is a self attack

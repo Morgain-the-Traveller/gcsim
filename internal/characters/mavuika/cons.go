@@ -81,34 +81,37 @@ func (c *char) c2Ring() {
 	c.QueueCharTask(c.c2Ring, 18)
 }
 
-func (c *char) c2BikeNA() float64 {
+func (c *char) c2BikeNA(ai *info.AttackInfo) float64 {
 	if c.Base.Cons < 2 {
 		return 0.0
 	}
 	if c.armamentState != bike {
 		return 0.0
 	}
-	return 0.6 * c.TotalAtk()
+	atk := c.TotalAtk()
+	return c.FlatDmgPart(ai, "mavuika-c2", 0.6*atk, "atk_mult", 0.6, "atk", atk)
 }
 
-func (c *char) c2BikeCA() float64 {
+func (c *char) c2BikeCA(ai *info.AttackInfo) float64 {
 	if c.Base.Cons < 2 {
 		return 0.0
 	}
 	if c.armamentState != bike {
 		return 0.0
 	}
-	return 0.9 * c.TotalAtk()
+	atk := c.TotalAtk()
+	return c.FlatDmgPart(ai, "mavuika-c2", 0.9*atk, "atk_mult", 0.9, "atk", atk)
 }
 
-func (c *char) c2BikeQ() float64 {
+func (c *char) c2BikeQ(ai *info.AttackInfo) float64 {
 	if c.Base.Cons < 2 {
 		return 0.0
 	}
 	if c.armamentState != bike {
 		return 0.0
 	}
-	return 1.2 * c.TotalAtk()
+	atk := c.TotalAtk()
+	return c.FlatDmgPart(ai, "mavuika-c2", 1.2*atk, "atk_mult", 1.2, "atk", atk)
 }
 
 func (c *char) c4BonusVal() float64 {

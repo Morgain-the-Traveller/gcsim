@@ -167,6 +167,17 @@ func (h *Handler) Subscribe(e Event, f Hook, key string) {
 	h.events[e] = a
 }
 
+// EmitEach is Emit with a call to after once each hook has run, given the hook's key: for logging what each hook changed
+// (debug mode only; Emit stays the fast path).
+func (h *Handler) EmitEach(e Event, after func(key string), args ...any) {
+	for _, v := range h.events[e] {
+		if v.f != nil {
+			v.f(args...)
+			after(v.key)
+		}
+	}
+}
+
 func (h *Handler) Unsubscribe(e Event, key string) {
 	for i, v := range h.events[e] {
 		if v.key == key {

@@ -51,7 +51,7 @@ func (c *char) revelationBonusSkillDur() int {
 	return 10 * 60
 }
 
-func (c *char) revelationEnhanceDMG() (float64, info.AttackCBFunc) {
+func (c *char) revelationEnhanceDMG(tick *info.AttackInfo) (float64, info.AttackCBFunc) {
 	if !c.revelation {
 		return 0, nil
 	}
@@ -68,7 +68,8 @@ func (c *char) revelationEnhanceDMG() (float64, info.AttackCBFunc) {
 
 	c.DeleteStatus(revelationKey)
 
-	dmg := 0.8 * c.TotalAtk()
+	atk := c.TotalAtk()
+	dmg := c.FlatDmgPart(tick, "yaemiko-revelation", 0.8*atk, "atk_mult", 0.8, "atk", atk)
 	if !c.isRadianceSSC() {
 		return dmg, nil
 	}

@@ -119,8 +119,9 @@ func (c *char) c4SkullCB(a info.AttackCB) {
 		StrikeType:     attacks.StrikeTypeDefault,
 		Element:        attributes.Cryo,
 		Durability:     25,
-		FlatDmg:        18 * c.Stat(attributes.EM),
 	}
+	em := c.Stat(attributes.EM)
+	aiSpiritVesselSkull.FlatDmg = c.FlatDmgPart(&aiSpiritVesselSkull, "citlali-c4", 18*em, "em", em, "em_mult", 18)
 
 	hitmark := spiritVesselSkullHitmark
 	c.Core.QueueAttack(

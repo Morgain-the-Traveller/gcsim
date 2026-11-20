@@ -114,7 +114,7 @@ func (c *char) a1UpgradeBuff(char *character.CharWrapper, dur int) {
 	c.c6OnUpgrade(char)
 }
 
-func (c *char) hexereiOnProjection(char *character.CharWrapper) float64 {
+func (c *char) hexereiOnProjection(ai *info.AttackInfo, char *character.CharWrapper) float64 {
 	if !c.IsHexerei {
 		return 0
 	}
@@ -126,5 +126,6 @@ func (c *char) hexereiOnProjection(char *character.CharWrapper) float64 {
 		return 0
 	}
 
-	return c.TotalAtk() * 3
+	atk := c.TotalAtk()
+	return c.FlatDmgPart(ai, "nicole-hexerei", atk*3, "nicole_atk", atk, "atk_mult", 3)
 }

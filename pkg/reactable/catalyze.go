@@ -18,7 +18,7 @@ func (r *Reactable) TryAggravate(a *info.AttackEvent) bool {
 	r.core.Events.Emit(event.OnAggravate, r.self, a)
 
 	// em isn't snapshot
-	em := r.core.Player.ByIndex(a.Info.ActorIndex).Stat(attributes.EM)
+	em := r.reactionEM(r.core.Player.ByIndex(a.Info.ActorIndex), a.Info.Abil)
 	a.Info.Catalyzed = true
 	a.Info.CatalyzedType = info.ReactionTypeAggravate
 	a.Info.FlatDmg += 1.15 * r.calcCatalyzeDmg(a.Info, em)
@@ -37,7 +37,7 @@ func (r *Reactable) TrySpread(a *info.AttackEvent) bool {
 	r.core.Events.Emit(event.OnSpread, r.self, a)
 
 	// em isn't snapshot
-	em := r.core.Player.ByIndex(a.Info.ActorIndex).Stat(attributes.EM)
+	em := r.reactionEM(r.core.Player.ByIndex(a.Info.ActorIndex), a.Info.Abil)
 	a.Info.Catalyzed = true
 	a.Info.CatalyzedType = info.ReactionTypeSpread
 	a.Info.FlatDmg += 1.25 * r.calcCatalyzeDmg(a.Info, em)

@@ -66,7 +66,6 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 			Element:        attributes.Pyro,
 			Durability:     25,
 			Mult:           burst[c.TalentLvlBurst()],
-			FlatDmg:        c.burstBuffSunfell() + c.c2BikeQ(),
 			HitlagFactor:   0.01,
 		}
 		ap := combat.NewCircleHitOnTarget(
@@ -74,6 +73,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 			info.Point{Y: 2.5},
 			7,
 		)
+		ai.FlatDmg = c.burstBuffSunfell(&ai) + c.c2BikeQ(&ai)
 		c.Core.QueueAttack(ai, ap, 0, 0)
 	}, burstHitmark)
 
@@ -87,25 +87,28 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 	}, nil
 }
 
-func (c *char) burstBuffCA() float64 {
+func (c *char) burstBuffCA(ai *info.AttackInfo) float64 {
 	if !c.StatusIsActive(burstKey) {
 		return 0.0
 	}
-	return c.burstStacks * burstCABonus[c.TalentLvlBurst()] * c.TotalAtk()
+	atk, mult := c.TotalAtk(), burstCABonus[c.TalentLvlBurst()]
+	return c.FlatDmgPart(ai, "mavuika-burst", c.burstStacks*mult*atk, "fighting_spirit", c.burstStacks, "atk_mult_per_point", mult, "atk", atk)
 }
 
-func (c *char) burstBuffNA() float64 {
+func (c *char) burstBuffNA(ai *info.AttackInfo) float64 {
 	if !c.StatusIsActive(burstKey) {
 		return 0.0
 	}
-	return c.burstStacks * burstNABonus[c.TalentLvlBurst()] * c.TotalAtk()
+	atk, mult := c.TotalAtk(), burstNABonus[c.TalentLvlBurst()]
+	return c.FlatDmgPart(ai, "mavuika-burst", c.burstStacks*mult*atk, "fighting_spirit", c.burstStacks, "atk_mult_per_point", mult, "atk", atk)
 }
 
-func (c *char) burstBuffSunfell() float64 {
+func (c *char) burstBuffSunfell(ai *info.AttackInfo) float64 {
 	if !c.StatusIsActive(burstKey) {
 		return 0.0
 	}
-	return c.burstStacks * burstQBonus[c.TalentLvlBurst()] * c.TotalAtk()
+	atk, mult := c.TotalAtk(), burstQBonus[c.TalentLvlBurst()]
+	return c.FlatDmgPart(ai, "mavuika-burst", c.burstStacks*mult*atk, "fighting_spirit", c.burstStacks, "atk_mult_per_point", mult, "atk", atk)
 }
 
 func (c *char) gainFightingSpirit(val float64) {

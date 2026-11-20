@@ -93,6 +93,39 @@ func (c *CharWrapper) Stat(s attributes.Stat) float64 {
 	return val
 }
 
+// StatDebug is Stat that also gives the mods it added, in the form Stats gives them in debug mode (key, then status and
+// amount lines), for logging a stat that is read outside a snapshot (a reaction's EM). It calls each mod's Amount once, as
+// Stat does, so the value and any side effect of Amount stay the same as with Stat.
+func (c *CharWrapper) StatDebug(s attributes.Stat) (float64, []any) {
+	val := c.BaseStats[s]
+	var debug []any
+	for _, v := range c.mods {
+		m, ok := v.(*StatMod)
+		if !ok {
+			continue
+		}
+		if m.AffectedStat != attributes.NoStat && m.AffectedStat != s {
+			continue
+		}
+		if m.Expiry() <= *c.f && m.Expiry() != -1 {
+			continue
+		}
+		amt := m.Amount()
+		if amt == nil {
+			debug = append(debug, m.Key(), []string{"status: rejected", "reason: conditions not met"})
+			continue
+		}
+		val += amt[s]
+		if amt[s] != 0 {
+			debug = append(debug, m.Key(), append([]string{
+				"status: added",
+				"expiry_frame: " + strconv.Itoa(m.Expiry()),
+			}, attributes.PrettyPrintStatsSlice(amt[:])...))
+		}
+	}
+	return val, debug
+}
+
 func (c *CharWrapper) NonExtraStat(s attributes.Stat) float64 {
 	val := c.BaseStats[s]
 	for _, v := range c.mods {

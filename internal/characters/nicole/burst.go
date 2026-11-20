@@ -161,8 +161,8 @@ func (c *char) burstInit() {
 				StrikeType: attacks.StrikeTypeDefault,
 				Element:    char.Base.Element,
 				Mult:       burstProjection[c.TalentLvlBurst()],
-				FlatDmg:    c.hexereiOnProjection(char),
 			}
+			ai.FlatDmg = c.hexereiOnProjection(&ai, char)
 
 			apFn, ok := projectionHitbox[char.Base.Key]
 			if !ok {
