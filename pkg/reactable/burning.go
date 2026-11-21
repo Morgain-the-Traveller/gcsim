@@ -87,11 +87,12 @@ func (r *Reactable) calcBurningDmg(a *info.AttackEvent) {
 		IgnoreDefPercent: 1,
 	}
 	char := r.core.Player.ByIndex(a.Info.ActorIndex)
-	em := r.reactionEM(char, atk.Abil)
+	em, mods := r.reactionEMDebug(char, atk.Abil)
 	flatdmg, snap := combat.CalcReactionDmg(char.Base.Level, char, atk, em)
 	atk.FlatDmg = 0.25 * flatdmg
 	r.burningAtk = atk
 	r.burningSnapshot = snap
+	r.burningEM, r.burningEMMods = em, mods
 }
 
 func (r *Reactable) nextBurningTick(src, counter int, t Enemy) func() {
@@ -109,6 +110,8 @@ func (r *Reactable) nextBurningTick(src, counter int, t Enemy) func() {
 		if counter != 9 {
 			// skip the 9th tick because hyv spaghetti
 			ai := r.burningAtk
+			// the EM of the damage, read when Burning started or was renewed, for each tick
+			r.logReactionEM(r.core.Player.ByIndex(ai.ActorIndex), ai.Abil, r.burningEM, r.burningEMMods)
 			ap := combat.NewCircleHitOnTarget(r.self, nil, 1)
 			r.core.QueueAttackWithSnap(
 				ai,

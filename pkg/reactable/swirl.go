@@ -32,7 +32,7 @@ func (r *Reactable) queueSwirl(rt info.ReactionType, ele attributes.Element, tag
 		IgnoreDefPercent: 1,
 	}
 	char := r.core.Player.ByIndex(charIndex)
-	em := r.reactionEM(char, ai.Abil)
+	em := r.reactionEM(char, ai.Abil, string(rt)+" (aoe)")
 	flatdmg, snap := combat.CalcReactionDmg(char.Base.Level, char, ai, em)
 	ai.FlatDmg = 0.6 * flatdmg
 	// first attack is self no hitbox

@@ -31,7 +31,10 @@ type Reactable struct {
 	// burning specific
 	burningAtk      info.AttackInfo
 	burningSnapshot info.Snapshot
-	burningTickSrc  int
+	// the EM of burningAtk and its mods (debug mode), logged again at each tick
+	burningEM      float64
+	burningEMMods  []any
+	burningTickSrc int
 	// freeze specific
 	FreezeResist float64
 	// gcd specific
