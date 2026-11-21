@@ -103,7 +103,7 @@ func (c *char) c4() {
 			}, 1200)
 		}
 		dmg := 0.1
-		ae.Snapshot.Stats[attributes.DmgP] += dmg
+		ae.Snapshot.Stats[attributes.DmgP] += c.Core.SnapshotMod(&ae.Info, "charlotte-c4", attributes.DmgP, dmg)
 		c.Core.Log.NewEvent("charlotte c4 adding dmg%", glog.LogCharacterEvent, c.Index()).Write("dmg%", dmg)
 		c.AddEnergy("charlotte-c4", 2)
 		counter++

@@ -39,7 +39,7 @@ func (c *char) Burst(p map[string]int) (action.Info, error) {
 
 	// TODO: snapshot timing
 	snap := c.Snapshot(&ai)
-	c.c2(&snap)
+	c.c2(&ai, &snap)
 	for _, hitmark := range burstHitmarks {
 		c.Core.QueueAttackWithSnap(ai, snap, ap, hitmark)
 	}

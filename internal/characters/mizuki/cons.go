@@ -353,6 +353,8 @@ func (c *char) c6() {
 			return
 		}
 		// Crit rate/DMG is fixed to 30% CR and 100% CD
+		c.Core.SnapshotMod(&ae.Info, "mizuki-c6", attributes.CR, c6CR-ae.Snapshot.Stats[attributes.CR], "cr_set_to", c6CR)
+		c.Core.SnapshotMod(&ae.Info, "mizuki-c6", attributes.CD, c6CD-ae.Snapshot.Stats[attributes.CD], "cd_set_to", c6CD)
 		ae.Snapshot.Stats[attributes.CR] = c6CR
 		ae.Snapshot.Stats[attributes.CD] = c6CD
 	}, c6Key)

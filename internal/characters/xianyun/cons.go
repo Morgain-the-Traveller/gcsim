@@ -94,12 +94,12 @@ func (c *char) c6() {
 	c.SetTag(c6Key, 8)
 }
 
-func (c *char) c6mod(snap *info.Snapshot) {
+func (c *char) c6mod(ai *info.AttackInfo, snap *info.Snapshot) {
 	if c.Base.Cons < 6 {
 		return
 	}
 	old := snap.Stats[attributes.CD]
-	snap.Stats[attributes.CD] += c6Buff[c.skillCounter]
+	snap.Stats[attributes.CD] += c.Core.SnapshotMod(ai, "xianyun-c6", attributes.CD, c6Buff[c.skillCounter], "leap", c.skillCounter)
 	c.Core.Log.NewEvent("c6 adding crit DMG", glog.LogCharacterEvent, c.Index()).
 		Write("old", old).
 		Write("new", snap.Stats[attributes.CD])

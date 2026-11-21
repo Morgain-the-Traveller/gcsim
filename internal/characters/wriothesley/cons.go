@@ -48,11 +48,11 @@ func (c *char) c1(ai *info.AttackInfo, snap *info.Snapshot) (info.AttackCBFunc, 
 
 	// 200% increased DMG
 	dmg := 2.0
-	snap.Stats[attributes.DmgP] += dmg
+	snap.Stats[attributes.DmgP] += c.Core.SnapshotMod(ai, "wriothesley-c1", attributes.DmgP, dmg)
 	c.Core.Log.NewEvent("adding c1", glog.LogCharacterEvent, c.Index()).Write("dmg%", dmg)
 
 	// add c6 if applicable
-	c.addC6Buff(snap)
+	c.addC6Buff(ai, snap)
 
 	// return callback to heal, extend E, remove C1 and apply 2.5s cd
 	return func(a info.AttackCB) {
@@ -174,7 +174,7 @@ func (c *char) resetC1SkillExtension() {
 // When using Darkgold Wolfbite, each Prosecution Edict stack from the Passive Talent
 // "There Shall Be a Reckoning for Sin" will increase said ability's DMG dealt by 40%.
 // You must first unlock the Passive Talent "There Shall Be a Reckoning for Sin."
-func (c *char) c2(snap *info.Snapshot) {
+func (c *char) c2(ai *info.AttackInfo, snap *info.Snapshot) {
 	if c.Base.Ascension < 4 {
 		return
 	}
@@ -186,7 +186,7 @@ func (c *char) c2(snap *info.Snapshot) {
 	}
 
 	dmg := 0.4 * float64(c.a4Stack)
-	snap.Stats[attributes.DmgP] += dmg
+	snap.Stats[attributes.DmgP] += c.Core.SnapshotMod(ai, "wriothesley-c2", attributes.DmgP, dmg, "a4_stacks", c.a4Stack, "dmg_per_stack", 0.4)
 	c.Core.Log.NewEvent("adding c2", glog.LogCharacterEvent, c.Index()).Write("dmg%", dmg)
 }
 
@@ -418,14 +418,14 @@ func (c *char) c4Init() {
 // CRIT Rate and 80% CRIT DMG boost. In addition, the fifth attack of Repelling Fists enhanced by
 // Chilling Penalty, as well as Luster: Vaulting Fist, will each generate an additional icicle that
 // deals Cryo DMG at 20% of its original DMG. This DMG will be considered Stellar-Conduct DMG.
-func (c *char) addC6Buff(snap *info.Snapshot) {
+func (c *char) addC6Buff(ai *info.AttackInfo, snap *info.Snapshot) {
 	if c.Base.Cons < 6 {
 		return
 	}
 	cr := 0.1
 	cd := 0.8
-	snap.Stats[attributes.CR] += cr
-	snap.Stats[attributes.CD] += cd
+	snap.Stats[attributes.CR] += c.Core.SnapshotMod(ai, "wriothesley-c6", attributes.CR, cr)
+	snap.Stats[attributes.CD] += c.Core.SnapshotMod(ai, "wriothesley-c6", attributes.CD, cd)
 	c.Core.Log.NewEvent("adding c6", glog.LogCharacterEvent, c.Index()).Write("cr", cr).Write("cd", cd)
 }
 

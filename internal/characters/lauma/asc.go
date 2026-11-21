@@ -51,7 +51,8 @@ func (c *char) a1Nascent() {
 		}
 
 		// critrate stacks with nahida c2 while critdmg is overwritten
-		ae.Snapshot.Stats[attributes.CR] += 0.15
+		ae.Snapshot.Stats[attributes.CR] += c.Core.SnapshotMod(&ae.Info, "lauma-a1", attributes.CR, 0.15)
+		c.Core.SnapshotMod(&ae.Info, "lauma-a1", attributes.CD, 1-ae.Snapshot.Stats[attributes.CD], "cd_set_to", 1)
 		ae.Snapshot.Stats[attributes.CD] = 1
 
 		c.Core.Log.NewEvent("lauma a1 buff", glog.LogCharacterEvent, ae.Info.ActorIndex).

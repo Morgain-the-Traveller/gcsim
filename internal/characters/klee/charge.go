@@ -60,7 +60,7 @@ func (c *char) ChargeAttack(p map[string]int) (action.Info, error) {
 		// apply and clear spark
 		snap := c.Snapshot(&ai)
 		if c.StatusIsActive(a1SparkKey) {
-			snap.Stats[attributes.DmgP] += .50
+			snap.Stats[attributes.DmgP] += c.Core.SnapshotMod(&ai, "klee-a1", attributes.DmgP, .50)
 			c.DeleteStatus(a1SparkKey)
 		}
 

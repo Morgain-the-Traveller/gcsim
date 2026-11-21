@@ -157,7 +157,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 
 			// snap and add buffs
 			snap := c.Snapshot(&ai)
-			c.addShrapnelBuffs(&snap, c.shrapnel)
+			c.addShrapnelBuffs(&ai, &snap, c.shrapnel)
 
 			// Looks for enemies in the path of each bullet
 			// Initially trims enemies to check by scanning only the hit zone
@@ -235,7 +235,7 @@ func (c *char) particleCB(a info.AttackCB) {
 
 // add the buffs by modifying snap
 // needs to be done this way so that excess calculated during firing is also used for that firing's surgingBlade
-func (c *char) addShrapnelBuffs(snap *info.Snapshot, count int) {
+func (c *char) addShrapnelBuffs(ai *info.AttackInfo, snap *info.Snapshot, count int) {
 	// Calculate buffs based on excess shrapnel
 	excess := float64(max(count-3, 0))
 
@@ -248,9 +248,9 @@ func (c *char) addShrapnelBuffs(snap *info.Snapshot, count int) {
 	if c.Base.Cons >= 6 {
 		cd = 0.45 * excess
 	}
-	snap.Stats[attributes.DmgP] += dmg
-	snap.Stats[attributes.CR] += cr
-	snap.Stats[attributes.CD] += cd
+	snap.Stats[attributes.DmgP] += c.Core.SnapshotMod(ai, "navia-shrapnel", attributes.DmgP, dmg, "excess_shrapnel", excess, "dmg_per_excess", 0.15)
+	snap.Stats[attributes.CR] += c.Core.SnapshotMod(ai, "navia-c2", attributes.CR, cr, "shrapnel", min(count, 3), "cr_per_shrapnel", 0.12)
+	snap.Stats[attributes.CD] += c.Core.SnapshotMod(ai, "navia-c6", attributes.CD, cd, "excess_shrapnel", excess, "cd_per_excess", 0.45)
 	c.Core.Log.NewEvent("adding shrapnel buffs", glog.LogCharacterEvent, c.Index()).Write("dmg%", dmg).Write("cr", cr).Write("cd", cd)
 }
 
@@ -323,7 +323,7 @@ func (c *char) surgingBlade(count int) {
 		c.AddStatus(arkheICDKey, 7*60, true)
 		c.QueueCharTask(func() {
 			snap := c.Snapshot(&ai)
-			c.addShrapnelBuffs(&snap, count)
+			c.addShrapnelBuffs(&ai, &snap, count)
 			c.Core.QueueAttackWithSnap(
 				ai,
 				snap,

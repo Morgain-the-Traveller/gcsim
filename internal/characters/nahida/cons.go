@@ -41,7 +41,8 @@ func (c *char) c2() {
 		switch ae.Info.AttackTag {
 		case attacks.AttackTagBurningDamage, attacks.AttackTagBloom, attacks.AttackTagHyperbloom, attacks.AttackTagBurgeon, attacks.AttackTagBountifulCore:
 			// TODO: should this really be +=??
-			ae.Snapshot.Stats[attributes.CR] += 0.2
+			ae.Snapshot.Stats[attributes.CR] += c.Core.SnapshotMod(&ae.Info, "nahida-c2", attributes.CR, 0.2)
+			c.Core.SnapshotMod(&ae.Info, "nahida-c2", attributes.CD, 1-ae.Snapshot.Stats[attributes.CD], "cd_set_to", 1)
 			ae.Snapshot.Stats[attributes.CD] = 1
 			c.Core.Log.NewEvent("nahida c2 buff", glog.LogCharacterEvent, ae.Info.ActorIndex).
 				Write("final_critrate", ae.Snapshot.Stats[attributes.CR])

@@ -71,7 +71,7 @@ func (c *char) skillPress() action.Info {
 
 	c.Core.Tasks.Add(func() {
 		snap := c.Snapshot(&ai)
-		snap.Stats[attributes.DmgP] += c.c4()
+		snap.Stats[attributes.DmgP] += c.Core.SnapshotMod(&ai, "shenhe-c4", attributes.DmgP, c.c4())
 		c.Core.QueueAttackWithSnap(
 			ai,
 			snap,
@@ -133,7 +133,7 @@ func (c *char) skillHold() action.Info {
 
 	c.Core.Tasks.Add(func() {
 		snap := c.Snapshot(&ai)
-		snap.Stats[attributes.DmgP] += c.c4()
+		snap.Stats[attributes.DmgP] += c.Core.SnapshotMod(&ai, "shenhe-c4", attributes.DmgP, c.c4())
 		c.Core.QueueAttackWithSnap(
 			ai,
 			snap,

@@ -41,7 +41,7 @@ func (c *char) a1(ai *info.AttackInfo, snap *info.Snapshot) info.AttackCBFunc {
 
 	// 50% increased DMG
 	dmg := 0.5
-	snap.Stats[attributes.DmgP] += dmg
+	snap.Stats[attributes.DmgP] += c.Core.SnapshotMod(ai, "wriothesley-a1", attributes.DmgP, dmg)
 	c.Core.Log.NewEvent("adding a1", glog.LogCharacterEvent, c.Index()).Write("dmg%", dmg)
 
 	// return callback to heal, remove A1 and apply 5s cd

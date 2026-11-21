@@ -105,7 +105,7 @@ func NewWeapon(c *core.Core, char *character.CharWrapper, p info.WeaponProfile) 
 			}, dmgWindowDuration)
 		}
 		skillDmgAdd := skillDmg * float64(w.stacks)
-		atk.Snapshot.Stats[attributes.DmgP] += skillDmgAdd
+		atk.Snapshot.Stats[attributes.DmgP] += c.SnapshotMod(&atk.Info, "verdict", attributes.DmgP, skillDmgAdd, "stacks", w.stacks, "dmg_per_stack", skillDmg)
 
 		c.Log.NewEvent("verdict adding skill dmg", glog.LogPreDamageMod, char.Index()).
 			Write("skill_dmg_added", skillDmgAdd)

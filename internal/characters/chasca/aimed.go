@@ -235,7 +235,7 @@ func (c *char) fireBullets() {
 			}
 			snapshot := c.Snapshot(&ai)
 			if applyC6buff != nil {
-				applyC6buff(&snapshot)
+				applyC6buff(&ai, &snapshot)
 			}
 			c.Core.QueueAttackWithSnap(ai, snapshot, combat.NewSingleTargetHit(target.Key()), 0, c.particleCB, c2cb)
 		}, hitDelay)

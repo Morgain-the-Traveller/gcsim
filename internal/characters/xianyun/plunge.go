@@ -117,7 +117,7 @@ func (c *char) driftcloudWave() action.Info {
 			Mult:       leap[skillInd][c.TalentLvlSkill()],
 		}
 		snap := c.Snapshot(&ai)
-		c.c6mod(&snap)
+		c.c6mod(&ai, &snap)
 
 		c.Core.QueueAttackWithSnap(ai, snap, skillArea, 0, c.particleCB(), c.a1cb(), c.c4cb())
 

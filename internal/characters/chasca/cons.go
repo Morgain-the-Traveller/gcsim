@@ -122,7 +122,7 @@ func (c *char) c6AddBuff() {
 	c.DeleteStatus(c6key)
 }
 
-func (c *char) c6buff() func(*info.Snapshot) {
+func (c *char) c6buff() func(*info.AttackInfo, *info.Snapshot) {
 	if c.Base.Cons < 6 {
 		return nil
 	}
@@ -134,9 +134,9 @@ func (c *char) c6buff() func(*info.Snapshot) {
 	}
 	c.c6Used = false
 
-	return func(snap *info.Snapshot) {
+	return func(ai *info.AttackInfo, snap *info.Snapshot) {
 		old := snap.Stats[attributes.CD]
-		snap.Stats[attributes.CD] += 1.20
+		snap.Stats[attributes.CD] += c.Core.SnapshotMod(ai, "chasca-c6", attributes.CD, 1.20)
 		c.Core.Log.NewEvent("c6 adding crit dmg", glog.LogCharacterEvent, c.Index()).
 			Write("old", old).
 			Write("new", snap.Stats[attributes.CD])

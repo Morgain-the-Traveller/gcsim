@@ -43,7 +43,7 @@ func (c *char) Skill(p map[string]int) (action.Info, error) {
 	}
 	snap := c.Snapshot(&ai)
 	if c.Base.Cons >= 1 && p["hold"] >= 60 {
-		c.c1(&snap)
+		c.c1(&ai, &snap)
 	}
 
 	c.Core.QueueAttackWithSnap(

@@ -110,7 +110,7 @@ func (c *char) Attack(p map[string]int) (action.Info, error) {
 			snap = c.Snapshot(&ai)
 
 			if c.skillBuffActiveNa() && c.a1StellarEnabled() {
-				c.addC6Buff(&snap)
+				c.addC6Buff(&ai, &snap)
 			}
 
 			c.Core.QueueAttackWithSnap(

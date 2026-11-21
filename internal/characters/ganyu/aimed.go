@@ -98,7 +98,7 @@ func (c *char) Aimed(p map[string]int) (action.Info, error) {
 			// - doesn't apply to the first aimed shot
 			if c.Base.Ascension >= 1 && c.Core.F < c.a1Expiry {
 				old := snap.Stats[attributes.CR]
-				snap.Stats[attributes.CR] += .20
+				snap.Stats[attributes.CR] += c.Core.SnapshotMod(&ai, "ganyu-a1", attributes.CR, .20)
 				c.Core.Log.NewEvent("a1 adding crit rate", glog.LogCharacterEvent, c.Index()).
 					Write("old", old).
 					Write("new", snap.Stats[attributes.CR]).

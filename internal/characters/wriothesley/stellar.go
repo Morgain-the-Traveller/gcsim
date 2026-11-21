@@ -92,7 +92,7 @@ func (c *char) a1StellarCA() action.Info {
 
 	// TODO: snapshot timing
 	snap := c.Snapshot(&ai)
-	c.addC6Buff(&snap)
+	c.addC6Buff(&ai, &snap)
 
 	ap := combat.NewBoxHitOnTarget(c.Core.Combat.Player(), info.Point{Y: -0.8}, 4, 5)
 
