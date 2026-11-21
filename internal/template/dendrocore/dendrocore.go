@@ -46,7 +46,7 @@ func New(c *core.Core, shp info.Shape, a *info.AttackEvent) *Gadget {
 	explode := func(reason string) func() {
 		return func() {
 			s.Core.Tasks.Add(func() {
-				ai, snap := NewBloomAttack(char, s, nil)
+				ai, snap := NewBloomAttack(s.Core, char, s, nil)
 				ap := combat.NewCircleHitOnTarget(s, nil, 5)
 				c.QueueAttackWithSnap(ai, snap, ap, 0)
 
@@ -95,7 +95,7 @@ func (s *Gadget) Attack(atk *info.AttackEvent, evt glog.Event) (float64, bool) {
 		// trigger hyperbloom targets the nearest enemy
 		// it can also do damage to player in small aoe
 		s.Core.Tasks.Add(func() {
-			ai, snap := NewHyperbloomAttack(char, s)
+			ai, snap := NewHyperbloomAttack(s.Core, char, s)
 			// queue dmg nearest enemy within radius 15
 			enemy := s.Core.Combat.ClosestEnemyWithinArea(combat.NewCircleHitOnTarget(s.Gadget, nil, 15), nil)
 			if enemy != nil {
@@ -126,7 +126,7 @@ func (s *Gadget) Attack(atk *info.AttackEvent, evt glog.Event) (float64, bool) {
 		// trigger burgeon, aoe dendro damage
 		// self damage
 		s.Core.Tasks.Add(func() {
-			ai, snap := NewBurgeonAttack(char, s)
+			ai, snap := NewBurgeonAttack(s.Core, char, s)
 			ap := combat.NewCircleHitOnTarget(s, nil, 5)
 			s.Core.QueueAttackWithSnap(ai, snap, ap, 0)
 
@@ -156,8 +156,22 @@ func (s *Gadget) Attack(atk *info.AttackEvent, evt glog.Event) (float64, bool) {
 	return 0, false
 }
 
-func NewBloomAttack(char *character.CharWrapper, src info.Target, modify func(*info.AttackInfo)) (info.AttackInfo, info.Snapshot) {
-	em := char.Stat(attributes.EM)
+// reactionEM is the character's EM for a dendro core reaction, read when the reaction happens. In debug mode it logs
+// "<abil> [Reaction EM]" with the EM and the stat mods in it, as pkg/reactable's reactionEM does (CharWrapper.StatDebug
+// calls each mod's Amount once, as Stat does, so the value stays the same).
+func reactionEM(c *core.Core, char *character.CharWrapper, abil string) float64 {
+	if !c.Flags.LogDebug {
+		return char.Stat(attributes.EM)
+	}
+	em, mods := char.StatDebug(attributes.EM)
+	c.Log.NewEvent(abil+" [Reaction EM]", glog.LogPreDamageMod, char.Index()).
+		Write("em", em).
+		WriteBuildMsg(mods...)
+	return em
+}
+
+func NewBloomAttack(c *core.Core, char *character.CharWrapper, src info.Target, modify func(*info.AttackInfo)) (info.AttackInfo, info.Snapshot) {
+	em := reactionEM(c, char, string(info.ReactionTypeBloom))
 	ai := info.AttackInfo{
 		ActorIndex:       char.Index(),
 		DamageSrc:        src.Key(),
@@ -177,8 +191,8 @@ func NewBloomAttack(char *character.CharWrapper, src info.Target, modify func(*i
 	return ai, snap
 }
 
-func NewBurgeonAttack(char *character.CharWrapper, src info.Target) (info.AttackInfo, info.Snapshot) {
-	em := char.Stat(attributes.EM)
+func NewBurgeonAttack(c *core.Core, char *character.CharWrapper, src info.Target) (info.AttackInfo, info.Snapshot) {
+	em := reactionEM(c, char, string(info.ReactionTypeBurgeon))
 	ai := info.AttackInfo{
 		ActorIndex:       char.Index(),
 		DamageSrc:        src.Key(),
@@ -195,8 +209,8 @@ func NewBurgeonAttack(char *character.CharWrapper, src info.Target) (info.Attack
 	return ai, snap
 }
 
-func NewHyperbloomAttack(char *character.CharWrapper, src info.Target) (info.AttackInfo, info.Snapshot) {
-	em := char.Stat(attributes.EM)
+func NewHyperbloomAttack(c *core.Core, char *character.CharWrapper, src info.Target) (info.AttackInfo, info.Snapshot) {
+	em := reactionEM(c, char, string(info.ReactionTypeHyperbloom))
 	ai := info.AttackInfo{
 		ActorIndex:       char.Index(),
 		DamageSrc:        src.Key(),
