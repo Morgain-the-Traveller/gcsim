@@ -5,6 +5,7 @@ import (
 	"github.com/genshinsim/gcsim/pkg/core/attributes"
 	"github.com/genshinsim/gcsim/pkg/core/combat"
 	"github.com/genshinsim/gcsim/pkg/core/event"
+	"github.com/genshinsim/gcsim/pkg/core/glog"
 	"github.com/genshinsim/gcsim/pkg/core/info"
 	"github.com/genshinsim/gcsim/pkg/enemy"
 	"github.com/genshinsim/gcsim/pkg/gadget"
@@ -222,6 +223,13 @@ func (c *char) a4Init() {
 		}
 
 		c.a4StacksRemove(ae.Info.ActorIndex)
+		if c.Core.Flags.LogDebug {
+			c.Core.Log.NewEvent("Lead Vocal proc dmg add", glog.LogPreDamageMod, ae.Info.ActorIndex).
+				Write("before", ae.Info.FlatDmg).
+				Write("addition", amt).
+				Write("lead vocal left", c.leadVocal).
+				Write("chorus left", c.chorus)
+		}
 		ae.Info.FlatDmg += amt
 	}, a4Key)
 }
